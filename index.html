@@ -274,6 +274,11 @@ const COURSES=[
  {id:"rachakram",n:"Rachakram Golf Club",th:"ราชคราม อยุธยา",a:"rachakram ratchakram ราชคราม บางไทร",par:[4, 4, 5, 3, 4, 4, 4, 3, 5, 4, 3, 5, 4, 5, 4, 4, 3, 4],si:[13, 1, 15, 11, 5, 3, 17, 9, 7, 10, 18, 14, 16, 12, 2, 6, 8, 4],src:"GolfPass"},
  {id:"ayodhya-links",n:"Ayodhya Links Golf Club",th:"อโยธยา ลิงค์ อยุธยา",a:"ayodhya links อโยธยา",par:[4, 4, 5, 3, 4, 4, 3, 5, 4, 4, 4, 3, 5, 4, 4, 3, 5, 4],si:[18, 12, 10, 8, 14, 6, 16, 4, 2, 13, 17, 3, 15, 5, 7, 11, 9, 1],src:"GolfPass"},
  {id:"royal-ratchaburi",n:"Royal Ratchaburi Golf Club",th:"รอยัลราชบุรี",a:"royal ratchaburi rachaburi รอยัล ราชบุรี",par:[5, 3, 4, 4, 4, 4, 3, 4, 5, 4, 3, 4, 5, 4, 3, 4, 5, 4],si:[10, 18, 2, 4, 16, 14, 12, 6, 8, 15, 17, 5, 7, 1, 9, 13, 3, 11],src:"GolfPass"},
+ {id:"nikanti",n:"Nikanti Golf Club",th:"นิกันติ นครปฐม",a:"nikanti นิกันติ ธรรมศาลา",par:[5, 3, 4, 4, 3, 5, 5, 3, 4, 4, 3, 5, 5, 3, 4, 3, 4, 5],si:[7, 15, 3, 11, 9, 17, 5, 13, 1, 18, 16, 6, 4, 10, 12, 8, 14, 2],src:"GolfPass"},
+ {id:"suwan",n:"Suwan Golf & Country Club",th:"สุวรรณ กอล์ฟ นครชัยศรี นครปฐม",a:"suwan สุวรรณ นครชัยศรี",par:[4, 5, 3, 4, 5, 3, 4, 4, 4, 4, 5, 3, 4, 4, 4, 3, 4, 5],si:[14, 2, 18, 10, 4, 16, 6, 8, 12, 17, 1, 15, 11, 9, 7, 13, 3, 5],src:"GolfPass"},
+ {id:"pomelo-old",n:"The Pomelo Golf Club (Old Course)",th:"โพเมโล่ (เดิม กฤษดา) นครชัยศรี นครปฐม",a:"pomelo โพเมโล ส้มโอ krisda กฤษดา นครชัยศรี",par:[4, 3, 4, 5, 3, 4, 5, 4, 4, 4, 5, 4, 3, 5, 4, 3, 4, 4],si:[11, 15, 7, 3, 17, 5, 1, 9, 13, 6, 2, 14, 16, 4, 8, 18, 12, 10],src:"18Birdies"},
+ {id:"rose-garden",n:"Rose Garden Golf Club",th:"โรสการ์เด้น สามพราน นครปฐม",a:"rose garden โรสการ์เด้น สวนสามพราน สามพราน",par:[5, 3, 4, 4, 4, 4, 4, 3, 5, 5, 3, 4, 4, 3, 4, 4, 4, 5],si:[9, 13, 1, 7, 15, 5, 17, 11, 3, 2, 10, 18, 6, 4, 14, 8, 16, 12],src:"GolfPass"},
+ {id:"dynasty",n:"Dynasty Golf & Country Club",th:"ไดนาสตี้ บางเลน นครปฐม",a:"dynasty ไดนาสตี้ บางเลน",par:[4, 4, 4, 4, 5, 3, 5, 4, 3, 5, 4, 3, 4, 4, 3, 5, 4, 4],si:[10, 14, 12, 8, 4, 18, 2, 6, 16, 5, 1, 17, 3, 15, 9, 7, 11, 13],src:"GolfPass"},
  Object.assign({id:'uniland-ab',n:'Uniland Golf (A+B)',th:'ยูนิแลนด์ นครปฐม A+B',a:'uniland',src:'GolfPass / AllSquare'},nine(UA[0],UA[1],UB[0],UB[1])),
  Object.assign({id:'uniland-bc',n:'Uniland Golf (B+C)',th:'ยูนิแลนด์ นครปฐม B+C',a:'uniland',src:'GolfPass / AllSquare'},nine(UB[0],UB[1],UC[0],UC[1])),
  Object.assign({id:'uniland-ca',n:'Uniland Golf (C+A)',th:'ยูนิแลนด์ นครปฐม C+A',a:'uniland',src:'GolfPass / AllSquare'},nine(UC[0],UC[1],UA[0],UA[1]))];
@@ -355,7 +360,7 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPV='20261212135555';let updShown=false;
+const APPV='20261212135829';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
   d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>{save(K,S);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}}).catch(()=>{})}
