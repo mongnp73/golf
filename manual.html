@@ -34,6 +34,7 @@ article h3{font-size:22px;margin:22px 0 8px}
 article p{margin:0 0 12px}
 article ol,article ul{padding-left:28px;margin:0 0 12px}article li{margin-bottom:8px}
 .shot{display:block;width:min(100%,330px);margin:14px auto;border-radius:18px;border:1px solid var(--g2);box-shadow:0 2px 8px #0003}
+.card-shot{display:block;width:100%;max-width:440px;margin:10px auto 14px;border-radius:16px;border:1px solid var(--g2);box-shadow:0 2px 8px #0002}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.duo img{width:100%;border-radius:14px;border:1px solid var(--g2)}
 .tip,.warn{border-radius:16px;padding:14px 16px;margin:14px 0;font-size:19px}
 .tip{background:var(--g2)}.warn{background:light-dark(#fff3cd,#3a3214)}
@@ -94,14 +95,15 @@ const S=[
 </ol>
 `},
 {id:'bet',t:'เดิมพันและแต้มต่อ',d:'เงินต่อหลุม เบอร์ดี้ ×2 ต่อ .5',h:`
-<img class="shot" src="manual/4bet.jpg" alt="หน้าตั้งเดิมพันและแต้มต่อ">
-<h3>ตั้งเงิน (กล่อง "เดิมพัน")</h3>
+<h3 style="margin-top:0">ตั้งเงิน (กล่อง "เดิมพัน")</h3>
+<img class="card-shot" src="manual/4bet.jpg" alt="กล่องเดิมพัน">
 <ul>
 <li><b>บาท/หลุม</b> เริ่มต้น 20 บาท แก้ได้</li>
 <li><b>เบอร์ดี้ ×2 · อีเกิ้ล ×4</b> แก้ได้</li>
 <li>ติ๊กออก "คิดเงินรายหลุม" ถ้าวันนั้นไม่เล่นเงิน</li>
 </ul>
 <h3>ตั้งแต้มต่อรายคู่</h3>
+<img class="card-shot" src="manual/4pair.jpg" alt="กล่องแต้มต่อรายคู่">
 <ol>
 <li>แต่ละแถว = 1 คู่ เลือก <b>ใครต่อให้ใคร</b></li>
 <li>กรอกแต้มต่อแยก <b>Par 3 / Par 4 / Par 5</b></li>
@@ -193,7 +195,7 @@ const S=[
 <div class="warn"><b>ใครมีลิงก์กรอกก็แก้สกอร์ได้</b> ส่งเฉพาะในก๊วน · แก้ช่องเดียวกันพร้อมกัน ค่าที่กดทีหลังชนะ</div>
 <div class="tip">หลายก๊วนใช้พร้อมกันได้ แต่ละรอบมีลิงก์ของตัวเอง · รอบที่เคยเปิดอยู่ในแท็บนาฬิกา หัวข้อ "รอบออนไลน์"</div>`},
 {id:'course',t:'ตรวจและเพิ่มสนาม',d:'เช็ก Par ยืนยัน บันทึกเข้าคลัง',h:`
-<img class="shot" src="manual/3check.jpg" alt="กล่องตรวจสอบสนาม">
+<img class="card-shot" src="manual/3check.jpg" alt="กล่องตรวจสอบสนาม">
 <p>ข้อมูลสนามมาจากเว็บ จึงมีป้าย <b style="color:var(--red)">ยังไม่ยืนยัน</b> ครั้งแรกที่ไปตี ช่วยกันเช็กกับสกอร์การ์ดจริง</p>
 <ol>
 <li>ดูกล่อง <b>ตรวจสอบสนาม</b>: Par รวม · หน้า/หลัง · จำนวน Par 3/4/5</li>
