@@ -307,7 +307,7 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPV='20261212092631';let updShown=false;
+const APPV='20261212094124';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
   d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>{save(K,S);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}}).catch(()=>{})}
@@ -431,7 +431,7 @@ function rSet(){
   <h2 style="margin-top:14px">SI (ความยาก 1–18)</h2><p class="mute" style="margin:0 0 6px">ข้อมูลอ้างอิงของสนาม ไม่มีผลต่อการคิดเงิน</p>
   <div class="pars">${Array.from({length:NH()},(_,k)=>`<label>หลุม ${k+1}<input data-si="${k}" type="number" inputmode="numeric" min="1" max="18" value="${S.si[k]}"></label>`).join('')}</div></div>
   <div class="card btns"><button class="pri" id="savec">บันทึกสนามนี้เข้าคลัง (ยืนยันว่าถูกต้อง)</button></div>
-  ${MODE==='edit'?'<div class="card"><p class="mute" style="margin:0">ตอนนี้อยู่ในรอบออนไลน์ การแก้ในหน้านี้ทุกเครื่องจะเห็นด้วย ถ้าจะเริ่มรอบใหม่ ให้กดปุ่มแชร์ด้านบน แล้วเลือก "ออกจากรอบนี้"</p></div>':'<div class="card btns"><button class="sec" id="newr">เริ่มรอบใหม่ (ล้างสกอร์)</button></div>'}`;
+  ${MODE==='edit'?'<div class="card"><p class="mute" style="margin:0">ตอนนี้อยู่ในรอบออนไลน์ การแก้ในหน้านี้ทุกเครื่องจะเห็นด้วย ถ้าจะเริ่มรอบใหม่ ให้กดปุ่มแชร์ด้านบน แล้วเลือก "ออกจากรอบนี้"</p></div>':'<div class="card btns"><button class="sec" id="newr">เริ่มรอบใหม่ (ล้างสกอร์)</button></div>'}<div class="card" style="text-align:center"><h2 style="font-size:16px;margin-bottom:4px">เกี่ยวกับแอป</h2><p style="margin:0">สกอร์กอล์ฟกับเพื่อน</p><p style="margin:0">พัฒนาโดย <b>Rerk Yanil</b></p><p style="margin:0"><a href="#" id="mail" style="color:inherit">rerk.th<span>@</span>gmail.com</a></p><p class="mute" style="margin:4px 0 0">© 2026 · เวอร์ชัน ${APPV}</p></div>`;
 }
 function chk(){const n=S.holes,P=S.par.slice(0,n),I=S.si.slice(0,n),sum=a=>a.reduce((x,y)=>x+y,0),cnt=v=>P.filter(x=>x===v).length,w=[];
   const tot=sum(P),out=sum(P.slice(0,9)),inn=n===18?sum(P.slice(9,18)):0;
@@ -506,7 +506,7 @@ $('v-set').onchange=e=>{const t=e.target;if(t.dataset.pn!=null){commitNames();re
   else if(t.id==='bon'){S.bet.on=t.checked;saveS()}
   else if(t.dataset.pd){setPair(t.dataset.pd,+t.value,null,null);render()}
   };
-$('v-set').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+$('v-set').onclick=e=>{const ml=e.target.closest('#mail');if(ml){e.preventDefault();location.href='mailto:'+['rerk.th','gmail.com'].join('@')+'?subject='+encodeURIComponent('แอปสกอร์กอล์ฟ');return}const b=e.target.closest('button');if(!b)return;
   if(b.id==='inst'){if(instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null});return}
     ask(IOS?'บน iPhone: กดปุ่มแชร์ของ Safari (สี่เหลี่ยมมีลูกศรชี้ขึ้น) แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"':IN_LINE?'ตอนนี้เปิดอยู่ในเบราว์เซอร์ของ LINE ให้กด ⋮ แล้วเลือก "เปิดในเบราว์เซอร์อื่น" (Chrome) แล้วกดปุ่มนี้อีกครั้ง':'กด ⋮ มุมขวาบนของ Chrome แล้วเลือก "ติดตั้งแอป" หรือ "เพิ่มไปยังหน้าจอหลัก" · ถ้าในเมนูขึ้นว่า "เปิดในแอป" แปลว่าติดตั้งไว้แล้ว',()=>{});return}
   if(b.id==='updn'){commitNames();render();toast('อัปเดตชื่อแล้ว')}

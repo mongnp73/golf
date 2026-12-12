@@ -215,7 +215,9 @@ const m=document.getElementById('m'),ttl=document.getElementById('ttl'),home=doc
 function menu(){ttl.textContent='คู่มือสกอร์กอล์ฟ';home.hidden=true;
   m.innerHTML=`<div class="hero"><h2>คู่มือแอปสกอร์กอล์ฟ</h2><p>แตะหัวข้อที่อยากรู้ อ่านทีละเรื่อง</p></div>
   <div class="menu">${S.map((s,i)=>`<button data-id="${s.id}"><span class="num">${i+1}</span><span>${s.t}<small>${s.d}</small></span><span class="go">›</span></button>`).join('')}</div>
-  <a class="open" href="./">เปิดแอปสกอร์กอล์ฟ</a>`}
+  <a class="open" href="./">เปิดแอปสกอร์กอล์ฟ</a>
+  <p style="text-align:center;margin:22px 0 0;font-size:17px;color:var(--mute)">พัฒนาโดย <b style="color:var(--ink)">Rerk Yanil</b><br><a href="#" id="mail">rerk.th<span>@</span>gmail.com</a><br>© 2026</p>`;
+  document.getElementById('mail').onclick=e=>{e.preventDefault();location.href='mailto:'+['rerk.th','gmail.com'].join('@')+'?subject='+encodeURIComponent('แอปสกอร์กอล์ฟ')}}
 function page(id){const i=S.findIndex(s=>s.id===id);if(i<0)return menu();const s=S[i],n=S[i+1];
   ttl.textContent=(i+1)+'. '+s.t;home.hidden=false;
   m.innerHTML=`<article><h2>${s.t}</h2>${s.h}</article>
