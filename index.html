@@ -297,6 +297,12 @@ function shareDlg(){
   $('no').onclick=()=>busy('');
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
+// ---------- update check ----------
+const APPV='20261212081734';let updShown=false;
+function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
+  const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
+  d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>{save(K,S);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpd()});
 // ---------- full screen & install ----------
 const NUA=navigator.userAgent,IN_LINE=/\bLine\//i.test(NUA),IOS=/iPhone|iPad|iPod/.test(NUA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const STANDALONE=()=>matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -313,7 +319,7 @@ function fsHints(){
   if(IN_LINE){const u=location.origin+location.pathname+'?openExternalBrowser=1'+location.hash;bar('line',`<span>เปิดใน Chrome เพื่อใช้เต็มจอ</span><a class="go" href="${esc(u)}">เปิด</a>`);return}
   if(IOS&&!STANDALONE())bar('ios','<span>เต็มจอบน iPhone: กดปุ่มแชร์ของ Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</span>')}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-function boot(){$('sh').onclick=shareDlg;if(STANDALONE())$('fs').hidden=true;setTimeout(fsHints,1500);const r=parseHash();if(r.m==='local'){render();return}joinRound(r);render()}
+function boot(){setTimeout(checkUpd,2500);$('sh').onclick=shareDlg;if(STANDALONE())$('fs').hidden=true;setTimeout(fsHints,1500);const r=parseHash();if(r.m==='local'){render();return}joinRound(r);render()}
 
 const uid=()=>Math.random().toString(36).slice(2,8);
 const fix=()=>{S.players.forEach((p,i)=>{p.id=p.id||uid();S.sc[i]=S.sc[i]||Array(18).fill(null)});S.bet=S.bet||{on:true,amt:20,b:2,e:4};S.pair=S.pair||{}};fix();
