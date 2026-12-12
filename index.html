@@ -37,16 +37,15 @@ h2{font-size:20px;margin:0 0 8px}
 
 <style>
 header{background:var(--g);color:#fff;padding:6px 10px}
-header .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+header .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px}
 [hidden]{display:none!important}
-header h1{font-size:17px;line-height:1.15;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header .hb{display:flex;gap:2px}header .hb button{background:none;color:#fff;width:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:10px}header .hb button.on{background:#ffffff2e}header .hb svg{width:22px;height:22px}
-header small{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1{max-width:640px;margin:2px auto 0;text-align:center;line-height:1.2}header h1 #cn{display:block;font-size:clamp(18px,2.6dvh,24px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .hb{display:flex;gap:2px;flex:1;justify-content:space-between}header .hb button{background:none;color:#fff;width:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:10px}header .hb button.on{background:#ffffff2e}header .hb svg{width:22px;height:22px}
+header small{display:block;font-weight:400;font-size:13px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header #dot{margin-right:6px}
 .flag{width:24px;height:30px;flex:none}
 </style>
 <header><div class="in">
 <svg class="flag" viewBox="0 0 34 40"><rect x="6" y="2" width="2.5" height="36" fill="#fff"/><path d="M8.5 3 L30 9 L8.5 15Z" fill="#ffd23f"/><ellipse cx="7" cy="38" rx="7" ry="2" fill="#0007"/></svg>
-<h1 id="ttl"><i id="dot" hidden></i> <small id="sub">ก๊วนเพื่อน</small></h1>
 <div class="hb" id="nav">
 <button id="sh" aria-label="แชร์ลิงก์ให้เพื่อน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
 <button id="fs" aria-label="เต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -55,7 +54,9 @@ header small{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;t
 <button data-v="set" aria-label="ตั้งค่า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
 <button data-v="hist" aria-label="ประวัติ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
 </div>
-</div></header>
+</div>
+<h1 id="ttl"><span id="cn">ก๊วนเพื่อน</span><small><i id="dot" hidden></i><span id="sub"></span></small></h1>
+</header>
 
 <style>
 .hole{display:flex;align-items:center;gap:10px;background:var(--g);color:#fff;border-radius:18px;padding:12px}
@@ -443,7 +444,7 @@ function rHist(){
   $('v-hist').innerHTML=(RR.length?`<div class="card"><h2>รอบออนไลน์</h2>${RR.slice(0,20).map(r=>`<div class="pl"><div class="nm">${esc(r.c||'ไม่ระบุสนาม')}<small>${esc(r.d||'')}${r.o?' · ผมสร้าง':''}</small></div><a class="sec" style="display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:inherit;text-decoration:none" href="#e/${esc(r.v)}/${esc(r.e)}" onclick="setTimeout(()=>location.reload(),50)">เปิด</a></div>`).join('')}</div>`:'')+`<div class="card"><h2>รอบที่บันทึกไว้</h2>${H.length?H.map((h,k)=>{const r=stats(h).sort((a,b)=>a.g-b.g);return `<div class="pl"><div class="nm">${esc(h.course||'ไม่ระบุสนาม')}<small>${esc(h.date)} · ${r.map(x=>esc(x.n)+' '+x.g).join(', ')}${h.bet&&h.bet.on?'<br>'+money(h).net.map((v,i)=>esc(h.players[i].n)+' '+baht(v)).join(', '):''}</small></div><button class="sec" data-hd="${k}" aria-label="ลบ">ลบ</button></div>`}).join(''):'<p class="mute">ยังไม่มีรอบที่บันทึก กด "จบรอบ" ในหน้าอันดับเพื่อเก็บสกอร์ไว้ที่นี่</p>'}</div>`+'<a href="manual.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--acc);color:#222;font-weight:700;text-decoration:none;margin:12px 0">เปิดคู่มือการใช้งาน</a>';
 }
 let V='play',HALF=null;
-function subT(){$('sub').textContent=(MODE==='view'?'ดูอย่างเดียว · ':MODE==='edit'?'ออนไลน์ · ':'')+(S.course||'ก๊วนเพื่อน')+' · '+S.date}
+function subT(){let d=S.date;try{d=new Date(S.date+'T00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'2-digit'})}catch(e){}$('cn').textContent=S.course||'ก๊วนเพื่อน';$('sub').textContent=(MODE==='view'?'ดูอย่างเดียว · ':MODE==='edit'?'ออนไลน์ · ':'')+d}
 function render(){S.cur=Math.min(S.cur,NH()-1);subT();
   ({play:rPlay,board:rBoard,money:rMoney,set:rSet,hist:rHist})[V]();if(V==='set'){ckR();watchCourses()}save(K,S)}
 function show(v){if(RO&&v==='set')return;V=v;document.body.classList.toggle('fit',v==='play');for(const x of ['play','board','money','set','hist'])$('v-'+x).hidden=x!==v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render();scrollTo(0,0)}
