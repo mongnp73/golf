@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คู่มือแอปสกอร์กอล์ฟ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#0c1a12);--card:light-dark(#fff,#13261b);--ink:light-dark(#10241a,#e9f2ea);--mute:light-dark(#4d6156,#a9bfb0);--g:#0f5132;--g2:light-dark(#e3efe6,#1c3a29);--acc:#ffd23f;--red:#d63c2f;--blue:#1f6fd1}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prompt,Sarabun,sans-serif;line-height:1.35;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+header h1{font-size:21px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button,header a{background:#ffffff22;color:#fff;border-radius:12px;min-height:48px;padding:0 14px;font-size:18px;font-weight:700;text-decoration:none;display:grid;place-items:center;white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.hero{background:var(--g);color:#fff;border-radius:20px;padding:20px;margin-bottom:14px}
+.hero h2{font-size:30px}.hero p{margin:6px 0 0;opacity:.92}
+.menu{display:grid;gap:12px}
+.menu button{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border-radius:18px;padding:16px;min-height:84px;box-shadow:0 1px 3px #0002;font-size:22px;font-family:Prompt,Sarabun,sans-serif;font-weight:600}
+.menu button small{display:block;font:400 17px/1.35 Sarabun,sans-serif;color:var(--mute)}
+.num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--acc);color:#222;display:grid;place-items:center;font:700 24px Prompt,sans-serif}
+.menu .go{margin-left:auto;font-size:28px;color:var(--mute)}
+.open{display:block;text-align:center;background:var(--acc);color:#222;font:700 22px Prompt,sans-serif;text-decoration:none;border-radius:18px;padding:18px;margin-top:14px}
+article h2{font-size:28px;color:var(--g);margin:4px 0 12px}
+:root:not([data-theme=light]) article h2{color:light-dark(#0f5132,#ffd23f)}
+article h3{font-size:22px;margin:22px 0 8px}
+article p{margin:0 0 12px}
+article ol,article ul{padding-left:28px;margin:0 0 12px}article li{margin-bottom:8px}
+.shot{display:block;width:min(100%,330px);margin:14px auto;border-radius:18px;border:1px solid var(--g2);box-shadow:0 2px 8px #0003}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.duo img{width:100%;border-radius:14px;border:1px solid var(--g2)}
+.tip,.warn{border-radius:16px;padding:14px 16px;margin:14px 0;font-size:19px}
+.tip{background:var(--g2)}.warn{background:light-dark(#fff3cd,#3a3214)}
+.ex{display:grid;gap:10px;margin:10px 0 14px}
+.ex div{background:var(--card);border-radius:14px;padding:12px 14px;border-left:6px solid var(--acc)}
+.ex b{display:block}
+.sw{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;font-weight:700;margin-right:10px;vertical-align:middle}
+.legend{list-style:none;padding:0!important}.legend li{margin-bottom:10px}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.nav button{background:var(--card);border-radius:16px;min-height:64px;font:600 19px Prompt,sans-serif;box-shadow:0 1px 3px #0002;padding:6px 12px}
+.nav .nx{background:var(--g);color:#fff}
+.big{font-size:24px}
+</style>
+</head>
+<body>
+<header><h1 id="ttl">คู่มือสกอร์กอล์ฟ</h1><button id="home" hidden>‹ เมนู</button><a href="./">เปิดแอป</a></header>
+<main id="m"></main>
+<script>
+{
+const S=[
+{id:'start',t:'เริ่มใช้งานใน 3 นาที',d:'ลิงก์แอป ปุ่มบนหัวแอป',h:`
+<ol class="big">
+<li><b>เปิดลิงก์</b> mongnp73.github.io/golf ด้วย Chrome</li>
+<li>กด <b>⋮ → เพิ่มไปยังหน้าจอหลัก</b> จะได้ไอคอนเหมือนแอป</li>
+<li><b>ตั้งค่ารอบ</b> กดไอคอนเฟือง → ค้นหาสนาม → ใส่ชื่อผู้เล่น → ตั้งเงินและแต้มต่อ</li>
+<li><b>สร้างรอบออนไลน์</b> (ถ้าอยากให้เพื่อนดู/ช่วยกรอก) กดไอคอนแชร์ → ส่งลิงก์เข้า LINE</li>
+<li><b>กรอกสกอร์</b> ทีละหลุม</li>
+<li><b>จบรอบ</b> ดูเงินรายคู่ แล้วกด "จบรอบ" ในหน้าอันดับ</li>
+</ol>
+<h3>ปุ่มบนหัวแอป (ซ้าย → ขวา)</h3>
+<ul>
+<li><b>จุดสี</b> เขียว = ต่อเน็ตแล้ว · แดง = เน็ตหลุด (สกอร์ส่งเองเมื่อเน็ตกลับมา)</li>
+<li><b>แชร์</b> สร้างรอบออนไลน์ ดูลิงก์ ล็อกรอบ ออกจากรอบ</li>
+<li><b>เต็มจอ ⛶</b> ซ่อนแถบเบราว์เซอร์ ต้องกดใหม่ทุกครั้งที่เปิดแอป</li>
+<li><b>บ้าน</b> หน้ากรอกสกอร์</li>
+<li><b>กราฟแท่ง</b> อันดับและสกอร์การ์ดเต็ม</li>
+<li><b>เฟือง</b> ตั้งค่าสนาม ผู้เล่น เดิมพัน</li>
+<li><b>นาฬิกา</b> ประวัติรอบ</li>
+</ul>
+<div class="tip">เปิดลิงก์จาก LINE แล้วเต็มจอไม่ได้? กด ⋮ ใน LINE → "เปิดในเบราว์เซอร์อื่น" เพื่อเปิดด้วย Chrome</div>`},
+{id:'setup',t:'ตั้งสนามและผู้เล่น',d:'ค้นหาสนาม ใส่ชื่อ สูงสุด 6 คน',h:`
+<img class="shot" src="manual/2search.jpg" alt="หน้าค้นหาสนาม">
+<h3>เลือกสนาม</h3>
+<ol>
+<li>กดไอคอน<b>เฟือง</b></li>
+<li>พิมพ์ในช่อง <b>ค้นหาสนาม</b> ได้ทั้งไทยและอังกฤษ เช่น "เมือง" "water" "ทบ" "uniland"</li>
+<li>แตะชื่อสนาม แอปใส่ Par และ SI ครบ 18 หลุมให้</li>
+</ol>
+<p><b>สนามที่มีให้แล้ว:</b> Watermill · เมืองเอก · สนาม ทบ (เก่า/ใหม่) · ภาณุรังษี ราชบุรี · Uniland (A+B, B+C, C+A)</p>
+<h3>ใส่ชื่อผู้เล่น</h3>
+<ol>
+<li>พิมพ์ชื่อเล่นสั้น ๆ เช่น "ต้น" "เอก"</li>
+<li>กด <b>อัปเดตชื่อ</b> ชื่อเปลี่ยนทุกหน้าทันที</li>
+<li>กด <b>+ เพิ่มผู้เล่น</b> ได้สูงสุด 6 คน · กด × เพื่อลบ</li>
+</ol>
+<div class="tip">มี 5–6 คน หน้าหลักจะแสดงสกอร์การ์ดทีละ 9 หลุมอัตโนมัติ แตะ "หน้า ⇄" เพื่อสลับ</div>`},
+{id:'bet',t:'เดิมพันและแต้มต่อ',d:'เงินต่อหลุม เบอร์ดี้ ×2 ต่อ .5',h:`
+<img class="shot" src="manual/4bet.jpg" alt="หน้าตั้งเดิมพันและแต้มต่อ">
+<h3>ตั้งเงิน (กล่อง "เดิมพัน")</h3>
+<ul>
+<li><b>บาท/หลุม</b> เริ่มต้น 20 บาท แก้ได้</li>
+<li><b>เบอร์ดี้ ×2 · อีเกิ้ล ×4</b> แก้ได้</li>
+<li>ติ๊กออก "คิดเงินรายหลุม" ถ้าวันนั้นไม่เล่นเงิน</li>
+</ul>
+<h3>ตั้งแต้มต่อรายคู่</h3>
+<ol>
+<li>แต่ละแถว = 1 คู่ เลือก <b>ใครต่อให้ใคร</b></li>
+<li>กรอกแต้มต่อแยก <b>Par 3 / Par 4 / Par 5</b></li>
+<li>หักจากสกอร์คนรับต่อ <b>ทุกหลุม</b> ตามประเภทหลุม</li>
+</ol>
+<div class="warn"><b>ต่อ .5 = ห้ามเสมอ</b><br>ถ้าสกอร์จริงเท่ากัน คนรับต่อชนะ · <b>คนให้ต่อเป็นฝ่ายแพ้</b></div>
+<h3>กติกาคิดเงิน</h3>
+<ul>
+<li>คิด <b>ทีละคู่ ทุกคู่</b> (4 คน = 6 คู่ · 6 คน = 15 คู่)</li>
+<li>หลุมไหนสกอร์ต่ำกว่า (หลังหักแต้มต่อ) ได้เงิน · <b>เสมอ = ไม่มีใครได้</b></li>
+<li>คนชนะทำเบอร์ดี้/อีเกิ้ล (นับสโตรกจริง) ได้ตามตัวคูณ</li>
+</ul>
+<h3>ตัวอย่าง: Par 4 · หลุมละ 20 · ฤกษ์ต่อให้ต้น</h3>
+<div class="ex">
+<div><b>ต่อ 1 · ฤกษ์ 4 · ต้น 5 → หัก = 4</b>เสมอ ไม่มีใครได้</div>
+<div><b>ต่อ 0.5 · ฤกษ์ 4 · ต้น 5 → หัก = 4.5</b>ฤกษ์ชนะ ได้ 20 บาท</div>
+<div><b>ต่อ 0.5 · ฤกษ์ 4 · ต้น 4 → หัก = 3.5</b>ต้นชนะ ได้ 20 บาท (คนต่อแพ้)</div>
+<div><b>ต่อ 1 · ฤกษ์ 3 (เบอร์ดี้) · ต้น 5</b>ฤกษ์ชนะ ×2 ได้ 40 บาท</div>
+<div><b>ต่อ 1 · ฤกษ์ 4 · ต้น 3 (เบอร์ดี้) → หัก = 2</b>ต้นชนะ ×2 ได้ 40 บาท</div>
+</div>`},
+{id:'score',t:'กรอกสกอร์',d:'ปุ่ม − + ทุกคน Par สีบอกผล',h:`
+<img class="shot" src="manual/1home.jpg" alt="หน้ากรอกสกอร์">
+<ol>
+<li>แถบเขียวบอก <b>หลุม · Par · SI</b> กด ‹ › เปลี่ยนหลุม</li>
+<li><b>แตะตัวเลขสีจาง</b> = ลง Par · แตะอีกครั้ง = ล้าง</li>
+<li>กด <b>−</b> หรือ <b>+</b> ปรับสกอร์</li>
+<li><b>ทุกคน Par</b> = ลง Par ให้ทุกคนที่ยังไม่กรอก</li>
+<li>ใต้ชื่อ: สกอร์รวม (+/− Par) และเงินสุทธิ</li>
+<li>แตะ<b>เลขหลุม</b>ในสกอร์การ์ด เพื่อย้อนไปแก้</li>
+</ol>
+<h3>สีบอกผล</h3>
+<ul class="legend">
+<li><span class="sw" style="background:#ffd23f;color:#222">3</span>อีเกิ้ลหรือดีกว่า</li>
+<li><span class="sw" style="color:#d63c2f;border:3px solid #d63c2f;border-radius:50%">3</span>เบอร์ดี้</li>
+<li><span class="sw" style="border:3px solid #b9cbbf">4</span>พาร์</li>
+<li><span class="sw" style="color:#1f6fd1;border:3px solid #1f6fd1">5</span>โบกี้</li>
+<li><span class="sw" style="background:#1f6fd1;color:#fff">6</span>ดับเบิลโบกี้ขึ้นไป</li>
+</ul>`},
+{id:'money',t:'ดูเงินและอันดับ',d:'ใครจ่ายใคร สโตรก สเตเบิล สกิน',h:`
+<div class="duo"><img src="manual/5money.jpg" alt="หน้าเงินรายคู่"><img src="manual/6board.jpg" alt="หน้าอันดับ"></div>
+<h3>หน้าเงินรายคู่</h3>
+<p>กดปุ่มเขียวล่างสุดของหน้าหลัก <b>"ดูรายละเอียด ›"</b></p>
+<ul>
+<li><b>ยอดสุทธิ</b> เขียว = ได้ · แดง = เสีย</li>
+<li><b>รายคู่</b> ใครจ่ายใคร เท่าไร ชนะกันกี่หลุม</li>
+<li>ชนะหลุมน้อยกว่าแต่ยอดเท่ากันได้ เพราะเบอร์ดี้ ×2</li>
+</ul>
+<h3>หน้าอันดับ (กราฟแท่ง)</h3>
+<ul>
+<li><b>สโตรก</b> สกอร์รวมเทียบ Par</li>
+<li><b>สเตเบิล</b> Par 2 · เบอร์ดี้ 3 · อีเกิ้ล 4 · โบกี้ 1</li>
+<li><b>สกิน</b> ต่ำสุดคนเดียวได้สกิน เสมอทบหลุมถัดไป</li>
+<li><b>จบรอบ</b> เก็บลงประวัติ (รอบออนไลน์: คนสร้างรอบจะล็อกด้วย)</li>
+</ul>`},
+{id:'online',t:'รอบออนไลน์ ส่ง LINE',d:'เพื่อนดูสด ช่วยกันกรอก ล็อกรอบ',h:`
+<div class="duo"><img src="manual/8share.jpg" alt="ลิงก์ 2 แบบ"><img src="manual/9viewer.jpg" alt="ลิงก์ดูอย่างเดียว"></div>
+<ol>
+<li>ตั้งสนาม ผู้เล่น เดิมพัน ให้เรียบร้อย</li>
+<li>กดไอคอน<b>แชร์</b> → <b>สร้างรอบออนไลน์</b></li>
+<li>ได้ 2 ลิงก์<br><b>ลิงก์กรอก</b> ส่งคนในก๊วนที่ช่วยกรอก<br><b>ลิงก์ดู</b> ส่งคนที่ดูได้อย่างเดียว</li>
+<li>กดปุ่มเขียว <b>ส่ง…เข้า LINE</b> หรือ <b>คัดลอก</b></li>
+<li>ทุกเครื่องอัปเดตเองภายในประมาณ 1 วินาที</li>
+<li>จบเกม คนสร้างรอบกด <b>ล็อกรอบ</b> · ทุกคนยังดูได้แต่แก้ไม่ได้</li>
+<li>รอบใหม่: แชร์ → <b>ออกจากรอบนี้</b></li>
+</ol>
+<div class="warn"><b>ใครมีลิงก์กรอกก็แก้สกอร์ได้</b> ส่งเฉพาะในก๊วน · แก้ช่องเดียวกันพร้อมกัน ค่าที่กดทีหลังชนะ</div>
+<div class="tip">หลายก๊วนใช้พร้อมกันได้ แต่ละรอบมีลิงก์ของตัวเอง · รอบที่เคยเปิดอยู่ในแท็บนาฬิกา หัวข้อ "รอบออนไลน์"</div>`},
+{id:'course',t:'ตรวจและเพิ่มสนาม',d:'เช็ก Par ยืนยัน บันทึกเข้าคลัง',h:`
+<img class="shot" src="manual/3check.jpg" alt="กล่องตรวจสอบสนาม">
+<p>ข้อมูลสนามมาจากเว็บ จึงมีป้าย <b style="color:var(--red)">ยังไม่ยืนยัน</b> ครั้งแรกที่ไปตี ช่วยกันเช็กกับสกอร์การ์ดจริง</p>
+<ol>
+<li>ดูกล่อง <b>ตรวจสอบสนาม</b>: Par รวม · หน้า/หลัง · จำนวน Par 3/4/5</li>
+<li>มีข้อความ<b style="color:var(--red)">สีแดง</b> = มีจุดผิดปกติ</li>
+<li>เทียบ Par ทีละหลุม ผิดตรงไหนแก้ในกล่อง <b>Par แต่ละหลุม</b></li>
+<li>กด <b>บันทึกสนามนี้เข้าคลัง</b> → ใส่ชื่อผู้ตรวจ</li>
+<li>ขึ้น <b style="color:#1a8f4e">✓ ยืนยันแล้ว</b> ทุกคนเห็นข้อมูลใหม่</li>
+</ol>
+<h3>เพิ่มสนามใหม่</h3>
+<p>พิมพ์ชื่อในช่อง <b>ชื่อสนาม</b> → กรอก Par 18 หลุม → กด <b>บันทึกสนามนี้เข้าคลัง</b> ครั้งหน้าค้นหาเจอเลย</p>`},
+{id:'faq',t:'ปัญหาที่พบบ่อย',d:'บันทึกไม่ได้ ไม่เห็นปุ่ม เต็มจอไม่ได้',h:`
+<div class="ex">
+<div><b>"บันทึกออนไลน์ไม่สำเร็จ" / "สร้างรอบไม่สำเร็จ"</b>เช็กเน็ตแล้วลองใหม่ · ยังไม่ได้ แคปหน้าจอ (มีรหัส error) ส่งให้คนดูแลแอป</div>
+<div><b>จุดหน้าชื่อสนามเป็นสีแดง</b>เน็ตหลุด กรอกต่อได้ สกอร์ส่งเองเมื่อเน็ตกลับมา</div>
+<div><b>ไม่เห็นปุ่ม − / + และปุ่มเฟือง</b>เปิดจากลิงก์ดู หรือรอบถูกล็อกแล้ว · ขอลิงก์กรอกจากคนสร้างรอบ</div>
+<div><b>กดเต็มจอไม่ได้</b>เปิดด้วย Chrome แทนเบราว์เซอร์ใน LINE</div>
+<div><b>ไม่เห็นฟีเจอร์ใหม่</b>รีเฟรชหน้า (ดึงจอลงแล้วปล่อย) ลิงก์เดิมใช้ได้ตลอด</div>
+<div><b>เปลี่ยนมือถือแล้วประวัติหาย</b>ประวัติเก็บในเครื่อง · รอบออนไลน์ยังเปิดจากลิงก์เดิมใน LINE ได้</div>
+</div>`}];
+const m=document.getElementById('m'),ttl=document.getElementById('ttl'),home=document.getElementById('home');
+function menu(){ttl.textContent='คู่มือสกอร์กอล์ฟ';home.hidden=true;
+  m.innerHTML=`<div class="hero"><h2>คู่มือแอปสกอร์กอล์ฟ</h2><p>แตะหัวข้อที่อยากรู้ อ่านทีละเรื่อง</p></div>
+  <div class="menu">${S.map((s,i)=>`<button data-id="${s.id}"><span class="num">${i+1}</span><span>${s.t}<small>${s.d}</small></span><span class="go">›</span></button>`).join('')}</div>
+  <a class="open" href="./">เปิดแอปสกอร์กอล์ฟ</a>`}
+function page(id){const i=S.findIndex(s=>s.id===id);if(i<0)return menu();const s=S[i],n=S[i+1];
+  ttl.textContent=(i+1)+'. '+s.t;home.hidden=false;
+  m.innerHTML=`<article><h2>${s.t}</h2>${s.h}</article>
+  <div class="nav"><button data-id="">‹ เมนู</button>${n?`<button class="nx" data-id="${n.id}">ถัดไป ›<br><small>${n.t}</small></button>`:'<button class="nx" data-id="">กลับเมนู</button>'}</div>`}
+function route(){const id=location.hash.slice(1);id?page(id):menu();scrollTo(0,0)}
+m.onclick=e=>{const b=e.target.closest('button[data-id]');if(b){location.hash=b.dataset.id}};
+home.onclick=()=>{location.hash=''};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
