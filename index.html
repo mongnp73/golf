@@ -284,7 +284,7 @@ function shareDlg(){
   <div class="btns"><button class="sec" id="ex">ออกจากรอบนี้</button><button class="pri" id="no">ปิด</button></div></div></div>`;
   $('dlg').querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copyTxt(b.dataset.cp));
   $('no').onclick=()=>busy('');
-  $('ex').onclick=()=>{location.hash='';location.reload()};
+  $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 function boot(){$('sh').onclick=shareDlg;const r=parseHash();if(r.m==='local'){render();return}joinRound(r);render()}
 
