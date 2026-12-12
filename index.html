@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>สกอร์กอล์ฟกับเพื่อน</title>
 <script src="firebase-config.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f5132">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="สกอร์กอล์ฟ">
 <meta name="claude:search" content="A golf scorecard app for keeping score with friends on one phone. Enter each player's strokes hole by hole with big plus and minus buttons, then see a live leaderboard with gross, Stableford points and skins. Everything — hole entry, full 18-hole scorecard and money between pairs — fits on one phone screen and scales to the phone's height, with a full-screen button. Thai-language mobile layout in deep fairway green with a yellow flag accent. Loads course par and stroke index presets, sets per-pair handicap strokes separately for par 3, 4 and 5 holes, and settles a per-hole money game with birdie and eagle multipliers. Saves finished rounds to a history list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
@@ -131,6 +138,9 @@ body.many .pls .nm{font-size:clamp(14px,2dvh,19px)}body.many .pls .nm small{disp
 body.fit.many .pls .ctl button,body.fit.many .pls .sc{height:clamp(44px,5.4dvh,64px)}
 body.fit.many .pls{flex:5 1 0}body.fit.many .mini{flex:2.4 1 0}
 .mini .hfb{color:var(--g);text-decoration:underline;cursor:pointer}
+.ibar{position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;background:#10241a;color:#fff;border-radius:14px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px #0006;font-size:15px}
+.ibar span{flex:1;line-height:1.35}.ibar button,.ibar a{min-height:44px;border-radius:10px;padding:0 12px;font-weight:700;text-decoration:none;display:grid;place-items:center}
+.ibar .go{background:var(--acc);color:#222}.ibar .x{background:#ffffff22;color:#fff;width:44px;padding:0}
 #rot{display:none}
 @media (orientation:landscape) and (max-height:520px){#rot{display:grid;position:fixed;inset:0;z-index:20;place-items:center;background:var(--g);color:#fff;font-size:20px;text-align:center;padding:20px}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90vw}
@@ -226,7 +236,7 @@ const KR='golfScore.rounds.v1';let RR=load(KR,[]);
 function rnd(n){const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('')}
 function parseHash(){const h=decodeURIComponent(location.hash.slice(1)).split('/');if(h[0]==='e'&&h[1]&&h[2])return{m:'edit',v:h[1],e:h[2]};if(h[0]==='v'&&h[1])return{m:'view',v:h[1]};return{m:'local'}}
 const base=()=>location.origin+location.pathname;
-const editLink=()=>base()+'#e/'+RID.v+'/'+RID.e,viewLink=()=>base()+'#v/'+RID.v;
+const editLink=()=>base()+'?openExternalBrowser=1#e/'+RID.v+'/'+RID.e,viewLink=()=>base()+'?openExternalBrowser=1#v/'+RID.v;
 function js(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 let fbP=null;
 function loadFB(){if(fbP)return fbP;const b='https://www.gstatic.com/firebasejs/10.14.1/';
@@ -286,7 +296,23 @@ function shareDlg(){
   $('no').onclick=()=>busy('');
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
-function boot(){$('sh').onclick=shareDlg;const r=parseHash();if(r.m==='local'){render();return}joinRound(r);render()}
+// ---------- full screen & install ----------
+const NUA=navigator.userAgent,IN_LINE=/\bLine\//i.test(NUA),IOS=/iPhone|iPad|iPod/.test(NUA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const STANDALONE=()=>matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let noAutoFS=false;
+function goFS(){if(noAutoFS||STANDALONE()||document.fullscreenElement||IN_LINE)return;const el=document.documentElement;
+  if(!el.requestFullscreen)return;el.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation.lock('portrait').catch(()=>{})}catch(e){}}).catch(()=>{})}
+document.addEventListener('click',e=>{if(e.target.closest('#fs,.ibar'))return;goFS()},true);
+function bar(id,html,onGo){if(load('golfScore.bar.'+id,false)||$('ib-'+id))return;const d=document.createElement('div');d.className='ibar';d.id='ib-'+id;d.innerHTML=html+'<button class="x" aria-label="ปิด">×</button>';
+  document.body.appendChild(d);d.querySelector('.x').onclick=()=>{save('golfScore.bar.'+id,true);d.remove()};const g=d.querySelector('.go');if(g&&onGo)g.onclick=()=>{onGo();d.remove()}}
+let instEv=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;bar('inst','<span>ติดตั้งเป็นแอป เปิดแล้วเต็มจอทุกครั้ง</span><button class="go">ติดตั้ง</button>',()=>{instEv.prompt();instEv.userChoice.finally(()=>{instEv=null})})});
+addEventListener('appinstalled',()=>{save('golfScore.bar.inst',true);const d=$('ib-inst');if(d)d.remove()});
+function fsHints(){
+  if(IN_LINE){const u=location.origin+location.pathname+'?openExternalBrowser=1'+location.hash;bar('line',`<span>เปิดใน Chrome เพื่อใช้เต็มจอ</span><a class="go" href="${esc(u)}">เปิด</a>`);return}
+  if(IOS&&!STANDALONE())bar('ios','<span>เต็มจอบน iPhone: กดปุ่มแชร์ของ Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</span>')}
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+function boot(){$('sh').onclick=shareDlg;if(STANDALONE())$('fs').hidden=true;setTimeout(fsHints,1500);const r=parseHash();if(r.m==='local'){render();return}joinRound(r);render()}
 
 const uid=()=>Math.random().toString(36).slice(2,8);
 const fix=()=>{S.players.forEach((p,i)=>{p.id=p.id||uid();S.sc[i]=S.sc[i]||Array(18).fill(null)});S.bet=S.bet||{on:true,amt:20,b:2,e:4};S.pair=S.pair||{}};fix();
@@ -426,7 +452,7 @@ function ask(msg,ok){$('dlg').innerHTML=`<div class="dlg"><div class="card"><p>$
 
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.v)show(b.dataset.v)};
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
-$('fs').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();return}
+$('fs').onclick=async()=>{try{if(document.fullscreenElement){noAutoFS=true;await document.exitFullscreen();return}noAutoFS=false;
   const el=document.documentElement;if(!el.requestFullscreen)throw 0;await el.requestFullscreen({navigationUI:'hide'});
   try{await screen.orientation.lock('portrait')}catch(e){}}catch(e){toast('เบราว์เซอร์นี้ไม่ให้เต็มจอ ลองเปิดลิงก์ด้วย Chrome')}};
 $('v-play').onclick=e=>{if(e.target.closest('#hf')){HALF=(HALF??(S.cur<9?0:1))?0:1;render();return}const th=e.target.closest('th[data-h]');if(th)HALF=null;if(th){S.cur=+th.dataset.h;render();return}if(e.target.closest('#monbox')){show('money');return}const b=e.target.closest('button');if(!b)return;const j=S.cur;
