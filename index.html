@@ -53,20 +53,31 @@ header .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px
 header h1{max-width:640px;margin:2px auto 0;text-align:center;line-height:1.2}header h1 #cn{display:block;font-size:clamp(18px,2.6dvh,24px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header .hb{display:flex;gap:2px;flex:1;justify-content:space-between}header .hb button{background:none;color:#fff;width:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:10px}header .hb button.on{background:#ffffff2e}header .hb svg{width:22px;height:22px}
 header small{display:block;font-weight:400;font-size:13px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header #dot{margin-right:6px}
-.flag{width:24px;height:30px;flex:none}
+.flag{width:20px;height:26px;flex:none}
+header .hb button{flex:1 1 0;max-width:48px;min-width:0;width:auto;min-height:44px;position:relative}
+#shdot{position:absolute;top:6px;right:5px;width:9px;height:9px;border-radius:50%;background:#3ddc84;border:2px solid var(--g)}
+#cnb{background:none;color:#fff;border:0;padding:2px 6px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:6px;max-width:100%;min-height:36px;font:inherit;cursor:pointer}
+#cnb #cn{min-width:0}#cnb #pen{width:20px;height:20px;flex:none;opacity:.9}
+body.ro #cnb{pointer-events:none}body.ro #cnb #pen{display:none}
+#help{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column}
+#help[hidden]{display:none}
+#help .hh{position:absolute;top:max(4px,env(safe-area-inset-top));right:8px;z-index:2}
+#help .hh button{background:#ffffff33;color:#fff;min-width:48px;min-height:44px;font-size:22px;border-radius:12px}
+#help iframe{flex:1;border:0;width:100%}
 </style>
 <header><div class="in">
 <svg class="flag" viewBox="0 0 34 40"><rect x="6" y="2" width="2.5" height="36" fill="#fff"/><path d="M8.5 3 L30 9 L8.5 15Z" fill="#ffd23f"/><ellipse cx="7" cy="38" rx="7" ry="2" fill="#0007"/></svg>
 <div class="hb" id="nav">
-<button id="sh" aria-label="แชร์ลิงก์ให้เพื่อน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
-<button id="fs" aria-label="เต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button id="sh" aria-label="แชร์รอบออนไลน์ให้เพื่อน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h2a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="15.5" cy="9" r="2.5"/><path d="M15 14h1a4 4 0 0 1 4 4"/><path d="M17 3h5v5M22 3l-5 5"/></svg><i id="shdot" hidden></i></button>
 <button data-v="play" class="on" aria-label="หน้าหลัก"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button>
 <button data-v="board" aria-label="อันดับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button>
+<button data-v="people" aria-label="ผู้เล่นและเดิมพัน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></button>
+<button id="fs" aria-label="เต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <button data-v="set" aria-label="ตั้งค่า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 2.6h3.4l.5 2.6 1.6.9 2.5-.9 1.7 2.9-2 1.7v1.9l2 1.7-1.7 2.9-2.5-.9-1.6.9-.5 2.6h-3.4l-.5-2.6-1.6-.9-2.5.9-1.7-2.9 2-1.7v-1.9l-2-1.7 1.7-2.9 2.5.9 1.6-.9z" stroke-linejoin="round"/><circle cx="12" cy="12" r="3"/></svg></button>
-<button data-v="hist" aria-label="ประวัติ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+<button id="hlp" aria-label="คู่มือการใช้งาน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg></button>
 </div>
 </div>
-<h1 id="ttl"><span id="cn">ก๊วนเพื่อน</span><small><i id="dot" hidden></i><span id="mb" hidden></span><span id="sub"></span></small></h1>
+<h1 id="ttl"><button id="cnb" aria-label="จัดการสนาม"><span id="cn">ก๊วนเพื่อน</span><svg id="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><small><i id="dot" hidden></i><span id="mb" hidden></span><span id="sub"></span></small></h1>
 </header>
 
 <style>
@@ -141,7 +152,7 @@ body.fit .mon{flex:1.3 1 0;min-height:clamp(64px,12dvh,220px);overflow-y:auto;al
 .monbtn b{color:var(--acc);white-space:nowrap}.monbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .back{background:var(--g2);padding:0 14px;margin-top:12px;font-weight:600}
 #dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff6b5a;vertical-align:middle}#dot.on{background:#7dff9b}
-body.ro .ctl button[data-p],body.ro #allpar{visibility:hidden}body.ro .ctl [data-s]{pointer-events:none}body.ro #nav [data-v=set],body.ro #finish{display:none}
+body.ro .ctl button[data-p],body.ro #allpar{visibility:hidden}body.ro .ctl [data-s]{pointer-events:none}body.ro #finish{display:none}
 .lk{background:var(--acc);color:#222;text-align:center;font-size:13px;font-weight:600;padding:4px;border-radius:10px;margin-top:6px;flex:none}
 .lnk{display:flex;gap:6px;align-items:center;margin:4px 0 12px}.lnk input{font-size:13px}.lnk button{flex:none;padding:0 12px}
 .dlg .card{max-height:90dvh;overflow:auto}.dlg h3{margin:0 0 4px;font-size:16px}
@@ -206,6 +217,9 @@ body.fit .pls .nm{font-size:clamp(16px,2.6dvh,24px)}
 .btns button{flex:1}
 </style>
 <main id="v-set" hidden></main>
+<main id="v-course" hidden></main>
+<main id="v-people" hidden></main>
+<div id="help" hidden><div class="hh"><button id="hlpx" aria-label="ปิดคู่มือ">✕</button></div><iframe id="hlpf" title="คู่มือการใช้งาน"></iframe></div>
 <style>
 .net{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .net div{border-radius:14px;padding:10px 12px;background:var(--g2)}
@@ -365,8 +379,8 @@ async function joinRound(r){MODE=r.m;RID=r;RO=true;document.body.classList.add('
     if(!GOT){GOT=true;clearTimeout(tmo);busy('');if(load('golfScore.justMade','')===r.v){save('golfScore.justMade','');setTimeout(shareDlg,300)}}
     LOCKED=!!d.locked;RO=MODE==='view'||LOCKED||!JOINED;document.body.classList.toggle('ro',RO);
     const mine=RR.find(x=>x.v===r.v);if(mine&&d.game){mine.c=d.game.course;mine.d=d.game.date;save(KR,RR)}
-    fromCloud(d.game,!!pend);if(RO&&V==='set'){show('play');return}
-    const f=document.activeElement;if(V==='set'&&f&&$('v-set').contains(f)&&f.tagName!=='BUTTON')return;render()},
+    fromCloud(d.game,!!pend);if(RO&&V==='course'){show('play');return}
+    const f=document.activeElement,vv=$('v-'+V);if((V==='set'||V==='course'||V==='people')&&f&&vv&&vv.contains(f)&&f.tagName!=='BUTTON')return;render()},
     err=>busy('เปิดรอบนี้ไม่ได้ ('+(err&&err.code||err)+')'))}
 function copyTxt(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('คัดลอกแล้ว'),()=>toast('คัดลอกไม่ได้ กดค้างที่ลิงก์แล้วเลือกคัดลอก'))}
 function shareDlg(){
@@ -387,7 +401,7 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPV='20261212141852';let updShown=false;
+const APPV='20261212221603';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
   d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>{save(K,S);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}}).catch(()=>{})}
@@ -473,21 +487,24 @@ function rBoard(){
   <div class="card btns"><button class="pri" id="finish">จบรอบ บันทึกลงประวัติ</button></div>`;
 }
 function rMoney(){const M=money(),P=S.players;
-  if(!S.bet.on){$('v-money').innerHTML='<div class="card"><h2>เงินเดิมพัน</h2><p class="mute">ปิดอยู่ เปิดได้ที่แท็บตั้งค่า</p></div>';return}
+  if(!S.bet.on){$('v-money').innerHTML='<div class="card"><h2>เงินเดิมพัน</h2><p class="mute">ปิดอยู่ เปิดได้ที่ไอคอนรูปคน (ผู้เล่นและเดิมพัน)</p></div>';return}
   $('v-money').innerHTML=`<button class="back" id="goh">‹ กลับหน้า Home</button><div class="card"><h2>ยอดสุทธิ</h2><p class="mute" style="margin-top:0">หลุมละ ${S.bet.amt} ฿ · เบอร์ดี้ ×${S.bet.b} · อีเกิ้ล ×${S.bet.e} · เสมอไม่มีใครได้</p>
   <div class="net">${P.map((p,i)=>`<div>${esc(p.n)}<b class="${M.net[i]>0?'pos':M.net[i]<0?'neg':''}">${baht(M.net[i])}</b></div>`).join('')}</div></div>
   <div class="card"><h2>รายคู่</h2>${M.pr.map(x=>{const A=esc(P[x.a].n),B=esc(P[x.b].n),p=x.p;
     const who=x.v>0?`${B} จ่าย ${A} ${x.v} ฿`:x.v<0?`${A} จ่าย ${B} ${-x.v} ฿`:'เสมอ ไม่ต้องจ่าย';
     return `<div class="pr"><div class="t"><span>${A} – ${B}</span><span class="${x.v?'':'mute'}">${who}</span></div><div class="mute">ชนะ ${x.wa}–${x.wb} หลุม${p.d&&p.v.some(Number)?`<br>${p.d>0?A+' ต่อให้ '+B:B+' ต่อให้ '+A}: P3 ${p.v[0]} · P4 ${p.v[1]} · P5 ${p.v[2]}`:''}</div></div>`}).join('')}</div><button class="back" id="goh2" style="width:100%;margin-bottom:16px">‹ กลับหน้า Home</button>`}
 $('v-money').onclick=e=>{if(e.target.closest('#goh,#goh2'))show('play')};
-function rSet(){
-  $('v-set').innerHTML=`<a href="manual.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--acc);color:#222;font-weight:700;text-decoration:none;margin:12px 0">เปิดคู่มือการใช้งาน</a>${STANDALONE()?'':'<button class="pri" id="inst" style="width:100%;min-height:52px;margin:0 0 12px">ติดตั้งเป็นแอป (เปิดแล้วเต็มจอ)</button>'}<div class="card"><h2>รอบนี้</h2>
+function rCourse(){
+  $('v-course').innerHTML=`<div class="card"><h2>สนาม</h2>
   <label class="mute">ค้นหาสนาม (ไทยหรืออังกฤษ)</label><input id="cq" placeholder="เช่น เมืองเอก, water, ทบ" autocomplete="off"><div id="cres"></div>
   <label class="mute">ชื่อสนาม</label><input id="course" value="${esc(S.course)}" placeholder="เช่น สนามประจำก๊วน">
-  <div class="row" style="grid-template-columns:1fr 1fr"><div><label class="mute">วันที่</label><input id="date" type="date" value="${esc(S.date)}"></div>
-  <div><label class="mute">จำนวนหลุม</label><select id="holes"><option value="18"${S.holes==18?' selected':''}>18 หลุม</option><option value="9"${S.holes==9?' selected':''}>9 หลุม</option></select></div></div></div>
+  <label class="mute">วันที่</label><input id="date" type="date" value="${esc(S.date)}"></div>
   <div class="card" id="ck"></div>
-  <div class="card"><h2>ผู้เล่น</h2><p class="mute" style="margin:0">พิมพ์ชื่อแล้วกด "อัปเดตชื่อ"</p>
+  <div class="card"><h2>Par แต่ละหลุม</h2><div class="pars">${Array.from({length:NH()},(_,k)=>`<label>หลุม ${k+1}<input data-par="${k}" type="number" inputmode="numeric" min="3" max="6" value="${S.par[k]}"></label>`).join('')}</div></div>
+  <div class="card btns"><button class="pri" id="savec" style="line-height:1.3">บันทึกสนามนี้เข้าคลัง<br><small style="font-weight:400;font-size:.8em;opacity:.9">(ยืนยันว่าถูกต้อง)</small></button></div>`;
+}
+function rPeople(){
+  $('v-people').innerHTML=`${RO?'<div class="card"><p class="mute" style="margin:0">ดูอย่างเดียว · แก้ได้เฉพาะเครื่องที่กรอกสกอร์ และรอบที่ยังไม่ล็อก</p></div>':''}<div class="card"><h2>ผู้เล่น</h2><p class="mute" style="margin:0">พิมพ์ชื่อแล้วกด "อัปเดตชื่อ"</p>
   ${S.players.map((p,i)=>`<div class="row" style="grid-template-columns:minmax(0,1fr) 44px"><input data-pn="${i}" value="${esc(p.n)}" placeholder="ชื่อผู้เล่น ${i+1}" enterkeyhint="done"><button data-del="${i}" aria-label="ลบผู้เล่น">×</button></div>`).join('')}
   <div class="btns"><button class="pri" id="updn">อัปเดตชื่อ</button><button class="sec" id="addp"${S.players.length>=6?' disabled':''}>+ เพิ่มผู้เล่น (สูงสุด 6)</button></div></div>
   <div class="card"><h2>เดิมพัน</h2>
@@ -497,10 +514,14 @@ function rSet(){
   <p class="mute">คนชนะหลุมได้เงินจากคนแพ้ ถ้าคนชนะทำเบอร์ดี้หรืออีเกิ้ล (นับสโตรกจริง) จะได้ตามตัวคูณ</p></div>
   <div class="card"><h2>แต้มต่อรายคู่</h2><p class="mute" style="margin-top:0">หักสกอร์คนรับต่อทุกหลุมตามประเภทหลุม เช่น P4 = 2 คือหัก 2 สโตรกทุกหลุม Par 4 · ใส่ .5 = ห้ามเสมอ ถ้าเท่ากันคนให้ต่อแพ้</p>
   ${S.players.flatMap((a,i)=>S.players.slice(i+1).map((b,k)=>{const j=i+1+k,p=pairOf(S,i,j),key=i+'-'+j;return `<div class="prow"><select data-pd="${key}"><option value="0"${p.d===0?' selected':''}>${esc(a.n)} – ${esc(b.n)} : ไม่ต่อ</option><option value="1"${p.d>0?' selected':''}>${esc(a.n)} ต่อให้ ${esc(b.n)}</option><option value="-1"${p.d<0?' selected':''}>${esc(b.n)} ต่อให้ ${esc(a.n)}</option></select>
-    ${p.d?`<div class="pars" style="grid-template-columns:repeat(3,minmax(0,1fr))">${['Par 3','Par 4','Par 5'].map((t,x)=>`<label>${t}<input data-pv="${key}" data-px="${x}" type="number" inputmode="decimal" min="0" step="0.5" value="${p.v[x]||''}" placeholder="0"></label>`).join('')}</div>`:''}</div>`})).join('')}</div>
-  <div class="card"><h2>Par แต่ละหลุม</h2><div class="pars">${Array.from({length:NH()},(_,k)=>`<label>หลุม ${k+1}<input data-par="${k}" type="number" inputmode="numeric" min="3" max="6" value="${S.par[k]}"></label>`).join('')}</div>
-  <div class="card btns"><button class="pri" id="savec" style="line-height:1.3">บันทึกสนามนี้เข้าคลัง<br><small style="font-weight:400;font-size:.8em;opacity:.9">(ยืนยันว่าถูกต้อง)</small></button></div>
-  ${MODE==='edit'?'<div class="card"><p class="mute" style="margin:0">ตอนนี้อยู่ในรอบออนไลน์ การแก้ในหน้านี้ทุกเครื่องจะเห็นด้วย ถ้าจะเริ่มรอบใหม่ ให้กดปุ่มแชร์ด้านบน แล้วเลือก "ออกจากรอบนี้"</p></div>':'<div class="card btns"><button class="sec" id="newr">เริ่มรอบใหม่ (ล้างสกอร์)</button></div>'}<div class="card" style="text-align:center"><h2 style="font-size:16px;margin-bottom:4px">เกี่ยวกับแอป</h2><p style="margin:0">สกอร์กอล์ฟกับเพื่อน</p><p style="margin:0">พัฒนาโดย <b>Rerk Yanil</b></p><p style="margin:0"><a href="#" id="mail" style="color:inherit">rerk.th<span>@</span>gmail.com</a></p><p class="mute" style="margin:4px 0 0">© 2026 · เวอร์ชัน ${APPV}</p></div>`;
+    ${p.d?`<div class="pars" style="grid-template-columns:repeat(3,minmax(0,1fr))">${['Par 3','Par 4','Par 5'].map((t,x)=>`<label>${t}<input data-pv="${key}" data-px="${x}" type="number" inputmode="decimal" min="0" step="0.5" value="${p.v[x]||''}" placeholder="0"></label>`).join('')}</div>`:''}</div>`})).join('')}</div>`;
+  if(RO)document.querySelectorAll('#v-people input,#v-people select,#v-people button').forEach(x=>x.disabled=true);
+}
+function rSet(){
+  $('v-set').innerHTML=`${STANDALONE()?'':'<button class="pri" id="inst" style="width:100%;min-height:52px;margin:12px 0">ติดตั้งเป็นแอป (เปิดแล้วเต็มจอ)</button>'}
+  ${RO?'':`<div class="card"><h2>รอบนี้</h2><label class="mute">จำนวนหลุม</label><select id="holes"><option value="18"${S.holes==18?' selected':''}>18 หลุม</option><option value="9"${S.holes==9?' selected':''}>9 หลุม</option></select></div>`+(MODE==='edit'?'<div class="card"><p class="mute" style="margin:0">ตอนนี้อยู่ในรอบออนไลน์ การแก้สนาม ผู้เล่น และเงิน ทุกเครื่องจะเห็นด้วย ถ้าจะเริ่มรอบใหม่ ให้กดปุ่มแชร์ด้านบน แล้วเลือก "ออกจากรอบนี้"</p></div>':'<div class="card btns"><button class="sec" id="newr">เริ่มรอบใหม่ (ล้างสกอร์)</button></div>')}
+  <div class="card btns"><button class="sec" id="goh">ประวัติรอบที่ผ่านมา</button></div>
+  <div class="card" style="text-align:center"><h2 style="font-size:16px;margin-bottom:4px">เกี่ยวกับแอป</h2><p style="margin:0">สกอร์กอล์ฟกับเพื่อน</p><p style="margin:0">พัฒนาโดย <b>Rerk Yanil</b></p><p style="margin:0"><a href="#" id="mail" style="color:inherit">rerk.th<span>@</span>gmail.com</a></p><p class="mute" style="margin:4px 0 0">© 2026 · เวอร์ชัน ${APPV}</p></div>`;
 }
 function chk(){const n=S.holes,P=S.par.slice(0,n),I=S.si.slice(0,n),sum=a=>a.reduce((x,y)=>x+y,0),cnt=v=>P.filter(x=>x===v).length,w=[];
   const tot=sum(P),out=sum(P.slice(0,9)),inn=n===18?sum(P.slice(9,18)):0;
@@ -515,9 +536,9 @@ function ckR(){const e=$('ck');if(!e)return;const k=chk(),c=curC(),st=c&&c.ok?`<
 function cres(){const q=norm(($('cq')||{}).value),e=$('cres');if(!e)return;if(!q){e.innerHTML='';return}
   const L=allC().filter(c=>norm(c.n+c.th+(c.a||'')).includes(q)).slice(0,12);
   e.innerHTML=L.length?L.map(c=>`<button class="sec" data-cid="${esc(c.id)}" style="width:100%;text-align:left;margin-top:6px;padding:8px 12px;line-height:1.3">${esc(c.n)}${c.th?`<br><small class="mute">${esc(c.th)}</small>`:''}${c.ok?' <small class="pos">✓ ยืนยันแล้ว</small>':''}</button>`).join(''):'<p class="mute">ไม่พบสนามนี้ พิมพ์ชื่อสนามในช่องชื่อสนาม กรอก Par แล้วกดบันทึกเข้าคลังได้เลย</p>'}
-function pickCourse(id){const c=allC().find(x=>x.id===id);if(!c)return;S.cid=id;S.course=c.n;S.holes=18;S.par=Array.from({length:18},(_,j)=>c.par[j]||4);S.si=Array.from({length:18},(_,j)=>c.si[j]||j+1);saveS();render();toast('ใส่ Par และ SI ของ '+c.n+' แล้ว')}
+function pickCourse(id,ok){const c=allC().find(x=>x.id===id);if(!c)return;if(!ok&&S.sc.some(r=>r&&r.some(v=>v!=null))){ask('รอบนี้กรอกสกอร์ไปแล้ว ถ้าเปลี่ยนเป็น '+esc(c.n)+' Par จะเปลี่ยนและผลเงินจะคำนวณใหม่ เปลี่ยนสนามไหม?',()=>pickCourse(id,true));return}S.cid=id;S.course=c.n;S.holes=18;S.par=Array.from({length:18},(_,j)=>c.par[j]||4);S.si=Array.from({length:18},(_,j)=>c.si[j]||j+1);saveS();render();toast('ใส่ Par ของ '+c.n+' แล้ว')}
 let ccOn=false;
-function watchCourses(){if(ccOn)return;ccOn=true;loadFB().then(()=>db.ref('courses').on('value',s=>{CC=s.val()||{};if(V==='set'){ckR();cres()}},()=>{})).catch(()=>{ccOn=false})}
+function watchCourses(){if(ccOn)return;ccOn=true;loadFB().then(()=>db.ref('courses').on('value',s=>{CC=s.val()||{};if(V==='course'){ckR();cres()}},()=>{})).catch(()=>{ccOn=false})}
 function saveCourse(){const n=S.course.trim();if(!n){toast('ใส่ชื่อสนามก่อน');return}
   const k=chk();if(k.w.length&&!confirmBad){confirmBad=true;toast('ยังมีจุดผิดปกติ ถ้าแน่ใจว่าถูก กดบันทึกอีกครั้ง');return}
   const me=load('golfScore.me','');
@@ -529,13 +550,13 @@ function saveCourse(){const n=S.course.trim();if(!n){toast('ใส่ชื่�
       S.cid=id;confirmBad=false;saveS();busy('');toast('บันทึกเข้าคลังแล้ว');render()}catch(e){busy('');toast('บันทึกไม่สำเร็จ ('+(e&&e.code||e)+')')}}}
 let confirmBad=false;
 function rHist(){
-  $('v-hist').innerHTML=(RR.length?`<div class="card"><h2>รอบออนไลน์</h2>${RR.slice(0,20).map(r=>`<div class="pl"><div class="nm">${esc(r.c||'ไม่ระบุสนาม')}<small>${esc(r.d||'')}${r.o?' · ผมสร้าง':''}</small></div><a class="sec" style="display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:inherit;text-decoration:none" href="#e/${esc(r.v)}/${esc(r.e)}" onclick="setTimeout(()=>location.reload(),50)">เปิด</a><button class="sec" data-rd="${esc(r.v)}" style="margin-left:6px;padding:0 12px">ลบ</button></div>`).join('')}</div>`:'')+`<div class="card"><h2>รอบที่บันทึกไว้</h2>${H.length?H.map((h,k)=>{const r=stats(h).sort((a,b)=>a.g-b.g);return `<div class="pl"><div class="nm">${esc(h.course||'ไม่ระบุสนาม')}<small>${esc(h.date)} · ${r.map(x=>esc(x.n)+' '+x.g).join(', ')}${h.bet&&h.bet.on?'<br>'+money(h).net.map((v,i)=>esc(h.players[i].n)+' '+baht(v)).join(', '):''}</small></div><button class="sec" data-hd="${k}" aria-label="ลบ">ลบ</button></div>`}).join(''):'<p class="mute">ยังไม่มีรอบที่บันทึก กด "จบรอบ" ในหน้าอันดับเพื่อเก็บสกอร์ไว้ที่นี่</p>'}</div>`+'<a href="manual.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--acc);color:#222;font-weight:700;text-decoration:none;margin:12px 0">เปิดคู่มือการใช้งาน</a>';
+  $('v-hist').innerHTML=(RR.length?`<div class="card"><h2>รอบออนไลน์</h2>${RR.slice(0,20).map(r=>`<div class="pl"><div class="nm">${esc(r.c||'ไม่ระบุสนาม')}<small>${esc(r.d||'')}${r.o?' · ผมสร้าง':''}</small></div><a class="sec" style="display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:inherit;text-decoration:none" href="#e/${esc(r.v)}/${esc(r.e)}" onclick="setTimeout(()=>location.reload(),50)">เปิด</a><button class="sec" data-rd="${esc(r.v)}" style="margin-left:6px;padding:0 12px">ลบ</button></div>`).join('')}</div>`:'')+`<div class="card"><h2>รอบที่บันทึกไว้</h2>${H.length?H.map((h,k)=>{const r=stats(h).sort((a,b)=>a.g-b.g);return `<div class="pl"><div class="nm">${esc(h.course||'ไม่ระบุสนาม')}<small>${esc(h.date)} · ${r.map(x=>esc(x.n)+' '+x.g).join(', ')}${h.bet&&h.bet.on?'<br>'+money(h).net.map((v,i)=>esc(h.players[i].n)+' '+baht(v)).join(', '):''}</small></div><button class="sec" data-hd="${k}" aria-label="ลบ">ลบ</button></div>`}).join(''):'<p class="mute">ยังไม่มีรอบที่บันทึก กด "จบรอบ" ในหน้าอันดับเพื่อเก็บสกอร์ไว้ที่นี่</p>'}</div>`;
 }
 let V='play',HALF=null;
-function subT(){let d=S.date;try{d=new Date(S.date+'T00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'2-digit'})}catch(e){}$('cn').textContent=S.course||'ก๊วนเพื่อน';$('sub').textContent=d;const mb=$('mb');if(MODE==='local'){mb.hidden=true}else{mb.hidden=false;const k=MODE==='view'?'v':LOCKED?'l':'e';mb.className='mb mb-'+k;mb.innerHTML=(k==='v'?IC.eye+'ดูอย่างเดียว':k==='l'?IC.lock+'ล็อกแล้ว':IC.pen+'กรอกสกอร์')}}
+function subT(){let d=S.date;try{d=new Date(S.date+'T00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'2-digit'})}catch(e){}$('cn').textContent=S.course||'ก๊วนเพื่อน';$('sub').textContent=d;$('shdot').hidden=MODE==='local';const mb=$('mb');if(MODE==='local'){mb.hidden=true}else{mb.hidden=false;const k=MODE==='view'?'v':LOCKED?'l':'e';mb.className='mb mb-'+k;mb.innerHTML=(k==='v'?IC.eye+'ดูอย่างเดียว':k==='l'?IC.lock+'ล็อกแล้ว':IC.pen+'กรอกสกอร์')}}
 function render(){S.cur=Math.min(S.cur,NH()-1);subT();
-  ({play:rPlay,board:rBoard,money:rMoney,set:rSet,hist:rHist})[V]();if(V==='set'){ckR();watchCourses()}save(K,S)}
-function show(v){if(RO&&v==='set')return;V=v;document.body.classList.toggle('fit',v==='play');for(const x of ['play','board','money','set','hist'])$('v-'+x).hidden=x!==v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render();scrollTo(0,0)}
+  ({play:rPlay,board:rBoard,money:rMoney,set:rSet,hist:rHist,course:rCourse,people:rPeople})[V]();if(V==='course'){ckR();watchCourses()}save(K,S)}
+function show(v){if(RO&&v==='course')return;V=v;document.body.classList.toggle('fit',v==='play');for(const x of ['play','board','money','set','hist','course','people']){$('v-'+x).hidden=x!==v;if(x!==v&&(x==='set'||x==='course'||x==='people'))$('v-'+x).innerHTML=''}document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='hist'&&b.dataset.v==='set')));render();scrollTo(0,0)}
 function ask(msg,ok){$('dlg').innerHTML=`<div class="dlg"><div class="card"><p>${msg}</p><div class="btns"><button class="sec" id="no">ยกเลิก</button><button class="pri" id="yes">ตกลง</button></div></div></div>`;
   $('no').onclick=()=>$('dlg').innerHTML='';$('yes').onclick=()=>{$('dlg').innerHTML='';ok()}}
 
@@ -558,7 +579,7 @@ if(e.target.closest('#hf')){HALF=(HALF??(S.cur<9?0:1))?0:1;render();return}const
 $('v-board').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){S.mode=b.dataset.m;render()}
   if(b.id==='finish'&&MODE==='edit'){ask(OWNER?'จบรอบและล็อกสกอร์? หลังล็อก ทุกคนยังดูได้แต่แก้ไม่ได้ และรอบนี้จะถูกเก็บในประวัติ':'เฉพาะคนที่สร้างรอบเท่านั้นที่ล็อกรอบได้ กดตกลงเพื่อเก็บสกอร์ตอนนี้ไว้ในประวัติของเครื่องนี้',()=>{H.unshift(JSON.parse(JSON.stringify(S)));save(KH,H);if(OWNER)db.ref('rounds/'+RID.v+'/locked').set(true).then(()=>toast('ล็อกรอบแล้ว')).catch(()=>toast('ล็อกไม่สำเร็จ'))});return}
   if(b.id==='finish')ask('บันทึกรอบนี้ลงประวัติ แล้วเริ่มรอบใหม่ด้วยผู้เล่นชุดเดิม?',()=>{H.unshift(JSON.parse(JSON.stringify(S)));save(KH,H);const keep={course:S.course,par:S.par,si:S.si,holes:S.holes,players:S.players,mode:S.mode,bet:S.bet,pair:S.pair};S=Object.assign(fresh(),keep,{sc:[]});fix();show('hist')})};
-$('v-set').oninput=e=>{const t=e.target,d=t.dataset;
+var H_oninput=e=>{const t=e.target,d=t.dataset;
   if(t.id==='course')S.course=t.value;else if(t.id==='date')S.date=t.value;
   else if(d.pn!=null){}else if(d.ph!=null)S.players[+d.ph].h=Math.max(0,Math.min(54,+t.value||0));
   else if(t.id==='bamt')S.bet.amt=Math.max(0,+t.value||0);else if(t.id==='bb')S.bet.b=Math.max(1,+t.value||1);else if(t.id==='be')S.bet.e=Math.max(1,+t.value||1);
@@ -569,20 +590,25 @@ $('v-set').oninput=e=>{const t=e.target,d=t.dataset;
 function setPair(key,dir,x,val){const [i,j]=key.split('-').map(Number),A=S.players[i].id,B=S.players[j].id,cur=pairOf(S,i,j);delete S.pair[B+'|'+A];
   const v=[...cur.v];if(x!=null)v[x]=val;S.pair[A+'|'+B]={d:dir==null?cur.d:dir,v};saveS()}
 function commitNames(){document.querySelectorAll('[data-pn]').forEach(x=>{const v=x.value.trim();if(v)S.players[+x.dataset.pn].n=v});saveS()}
-$('v-set').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.pn!=null){e.preventDefault();commitNames();render();toast('อัปเดตชื่อแล้ว')}};
-$('v-set').onchange=e=>{const t=e.target;if(t.dataset.pn!=null){commitNames();return}if(t.id==='holes'){S.holes=+t.value;saveS();render()}
+var H_onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.pn!=null){e.preventDefault();commitNames();render();toast('อัปเดตชื่อแล้ว')}};
+var H_onchange=e=>{const t=e.target;if(t.dataset.pn!=null){commitNames();return}if(t.id==='holes'){S.holes=+t.value;saveS();render()}
   else if(t.id==='bon'){S.bet.on=t.checked;saveS()}
   else if(t.dataset.pd){setPair(t.dataset.pd,+t.value,null,null);render()}
   };
-$('v-set').onclick=e=>{const ml=e.target.closest('#mail');if(ml){e.preventDefault();location.href='mailto:'+['rerk.th','gmail.com'].join('@')+'?subject='+encodeURIComponent('แอปสกอร์กอล์ฟ');return}const b=e.target.closest('button');if(!b)return;
+var H_onclick=e=>{const ml=e.target.closest('#mail');if(ml){e.preventDefault();location.href='mailto:'+['rerk.th','gmail.com'].join('@')+'?subject='+encodeURIComponent('แอปสกอร์กอล์ฟ');return}const b=e.target.closest('button');if(!b)return;
   if(b.id==='inst'){if(instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null});return}
     ask(IOS?'บน iPhone: กดปุ่มแชร์ของ Safari (สี่เหลี่ยมมีลูกศรชี้ขึ้น) แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"':IN_LINE?'ตอนนี้เปิดอยู่ในเบราว์เซอร์ของ LINE ให้กด ⋮ แล้วเลือก "เปิดในเบราว์เซอร์อื่น" (Chrome) แล้วกดปุ่มนี้อีกครั้ง':'กด ⋮ มุมขวาบนของ Chrome แล้วเลือก "ติดตั้งแอป" หรือ "เพิ่มไปยังหน้าจอหลัก" · ถ้าในเมนูขึ้นว่า "เปิดในแอป" แปลว่าติดตั้งไว้แล้ว',()=>{});return}
   if(b.id==='updn'){commitNames();render();toast('อัปเดตชื่อแล้ว')}
   else if(b.id==='addp'&&S.players.length<6){commitNames();S.players.push({n:'เพื่อน '+S.players.length,h:0});fix();saveS();render()}
   else if(b.id==='savec')saveCourse();
+  else if(b.id==='goh')show('hist');
   else if(b.dataset.cid){pickCourse(b.dataset.cid)}
   else if(b.dataset.del!=null&&S.players.length>1){const i=+b.dataset.del;ask('ลบ '+esc(S.players[i].n)+' และสกอร์ของเขา?',()=>{const id=S.players[i].id;for(const k in S.pair)if(k.split('|').includes(id))delete S.pair[k];S.players.splice(i,1);S.sc.splice(i,1);saveS();cset('sc/'+id,null);render()})}
   else if(b.id==='newr')ask('ล้างสกอร์ทั้งหมดของรอบนี้? (ผู้เล่นและ Par ยังอยู่)',()=>{S.sc=[];fix();S.cur=0;S.date=today();saveS();cset('sc',null);show('play')})};
+for(const id of ['v-set','v-course','v-people']){const el=$(id);el.oninput=H_oninput;el.onkeydown=H_onkeydown;el.onchange=H_onchange;el.onclick=H_onclick}
+$('cnb').onclick=()=>{if(!RO)show('course')};
+function openHelp(){const f=$('hlpf');if(!f.src)f.src='manual.html?emb=1';else try{f.contentWindow.location.hash=''}catch(e){f.src='manual.html?emb=1'}$('help').hidden=false}
+$('hlp').onclick=openHelp;$('hlpx').onclick=()=>{$('help').hidden=true};
 async function delRound(v,online){const r=RR.find(x=>x.v===v);if(!r)return;
   if(online){busy('กำลังลบสกอร์ออนไลน์…');try{await loadFB();const uid=await signIn();await db.ref('owners/'+v+'/'+uid).set(r.o);await db.ref('rounds/'+v).remove()}catch(e){busy('');toast('ลบออนไลน์ไม่สำเร็จ ('+(e&&e.code||e)+')');return}}
   RR=RR.filter(x=>x.v!==v);save(KR,RR);busy('');toast(online?'ลบรอบออนไลน์แล้ว':'ลบออกจากรายการแล้ว');
