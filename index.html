@@ -96,6 +96,10 @@ body.ro #cnb,body.ro #nav [data-v=course]{pointer-events:none}body.ro #nav [data
 .ctl button{width:52px;height:52px;font-size:26px;background:var(--g2)}
 .sc{background:none;width:58px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:26px;font-weight:700;border:2px solid var(--g2)}
 .sc.e{color:var(--mute);font-weight:400}
+.parsum{position:sticky;top:0;z-index:4;background:var(--g);color:#fff;border-radius:12px;padding:8px 12px;margin:10px 0 0;font-size:15px;line-height:1.5}.parsum.wn{background:#fff3c4;color:#5b4500}
+.prw{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--g2)}.prw span{font-weight:600;white-space:nowrap}.prw span.un{color:var(--mute)}
+.seg{display:flex;gap:6px}.seg button{min-width:46px;min-height:44px;background:var(--g2);font-size:18px;border-radius:10px;padding:0 6px}.seg button.oth{font-size:15px;min-width:52px}.seg button.on{background:var(--g);color:#fff}
+.psub{text-align:right;padding:8px 0 10px;font-weight:700}.nf{background:#eaf6ee;border:2px dashed var(--g);border-radius:14px;padding:12px;margin-top:8px}
 .ctl .sc.b-dbl{background:var(--g2);color:#4A5550;border:3px solid var(--blue)}
 .wzbar{display:flex;gap:6px;margin:10px 0 0}.wzbar div{flex:1;text-align:center;padding:8px 4px;border-radius:12px;background:var(--g2);font-size:14px;font-weight:600;color:var(--mute)}
 .wzbar div.on{background:var(--g);color:#fff}.wzbar div.ok{background:#d9efe1;color:var(--g)}
@@ -260,7 +264,7 @@ nav button.on{color:var(--g);font-weight:600}
 const K='golfScore.v1',KH='golfScore.hist.v1';
 const PAR72=[4,4,3,5,4,4,3,4,5,4,4,3,5,4,4,3,4,5];
 const SI0=[7,3,15,11,1,13,17,5,9,8,4,16,12,2,14,18,6,10];
-const fresh=()=>({course:'',date:today(),holes:18,par:[...PAR72],si:[...SI0],players:[{n:'ผม',h:0},{n:'เพื่อน 1',h:0},{n:'เพื่อน 2',h:0},{n:'เพื่อน 3',h:0}],sc:[],cur:0,mode:'stroke'});
+const fresh=()=>({course:'',date:today(),holes:18,par:[...PAR72],ps:Array(18).fill(false),si:[...SI0],players:[{n:'ผม',h:0},{n:'เพื่อน 1',h:0},{n:'เพื่อน 2',h:0},{n:'เพื่อน 3',h:0}],sc:[],cur:0,mode:'stroke'});
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -357,12 +361,12 @@ function signIn(){return new Promise((ok,no)=>{const un=firebase.auth().onAuthSt
 const gref=()=>db.ref('rounds/'+RID.v+'/game');
 const werr=e=>toast('บันทึกออนไลน์ไม่สำเร็จ ('+(e&&e.code||e)+')');
 const canW=()=>MODE==='edit'&&!RO&&db;
-function toCloud(withSc){const g={cid:S.cid||'',course:S.course||'',date:S.date,holes:S.holes,par:S.par.slice(0,18),si:S.si.slice(0,18),players:S.players.map(p=>({id:p.id,n:p.n})),bet:S.bet,pair:S.pair||{}};
+function toCloud(withSc){const g={cid:S.cid||'',course:S.course||'',date:S.date,holes:S.holes,par:S.par.slice(0,18),ps:S.ps?S.ps.slice(0,18):null,si:S.si.slice(0,18),players:S.players.map(p=>({id:p.id,n:p.n})),bet:S.bet,pair:S.pair||{}};
   if(withSc){g.sc={};S.players.forEach((p,i)=>{const o={};(S.sc[i]||[]).forEach((v,j)=>{if(v!=null)o['h'+j]=v});if(Object.keys(o).length)g.sc[p.id]=o})}return g}
 const list=x=>Array.isArray(x)?x.filter(Boolean):Object.values(x||{});
 function fromCloud(g,scOnly){if(!g)return;
   if(!scOnly){S.cid=g.cid||'';S.course=g.course||'';S.date=g.date||today();S.holes=g.holes||18;
-    S.par=Array.from({length:18},(_,j)=>(g.par||[])[j]||4);S.si=Array.from({length:18},(_,j)=>(g.si||[])[j]||j+1);
+    S.par=Array.from({length:18},(_,j)=>(g.par||[])[j]||4);S.si=Array.from({length:18},(_,j)=>(g.si||[])[j]||j+1);S.ps=g.ps?Array.from({length:18},(_,j)=>!!(g.ps[j])):undefined;
     S.players=list(g.players).map(p=>({id:p.id,n:p.n,h:0}));S.bet=Object.assign({on:true,amt:20,b:2,e:4},g.bet||{});S.pair=g.pair||{}}
   S.sc=S.players.map(p=>{const o=(g.sc&&g.sc[p.id])||{};return Array.from({length:18},(_,j)=>o['h'+j]??null)})}
 let pend=null;
@@ -408,7 +412,7 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPV='20261212222748';let updShown=false;
+const APPV='20261212223513';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
   d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>{save(K,S);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}}).catch(()=>{})}
@@ -504,10 +508,10 @@ $('v-money').onclick=e=>{if(e.target.closest('#goh,#goh2'))show('play')};
 function rCourse(){
   $('v-course').innerHTML=`${WZ===1?wzBar(1):''}<div class="card"><h2>${WZ===1?'เลือกสนามของรอบนี้':'สนาม'}</h2>
   <label class="mute">ค้นหาสนาม (ไทยหรืออังกฤษ)</label><input id="cq" placeholder="เช่น เมืองเอก, water, ทบ" autocomplete="off"><div id="cres"></div>
-  <label class="mute">ชื่อสนาม</label><input id="course" value="${esc(S.course)}" placeholder="เช่น สนามประจำก๊วน">
+  <label class="mute">ชื่อสนาม</label><input id="course" value="${esc(S.course)}" placeholder="เช่น สนามประจำก๊วน"><p class="mute" style="margin:4px 0 0;font-size:14px">พิมพ์ชื่อเต็มตามป้ายสนาม เพื่อนจะค้นเจอทีหลัง</p>
   <label class="mute">วันที่</label><input id="date" type="date" value="${esc(S.date)}"></div>
   <div class="card" id="ck"></div>
-  <div class="card"><h2>Par แต่ละหลุม</h2><div class="pars">${Array.from({length:NH()},(_,k)=>`<label>หลุม ${k+1}<input data-par="${k}" type="number" inputmode="numeric" min="3" max="6" value="${S.par[k]}"></label>`).join('')}</div></div>
+  <div class="parsum" id="parsum"></div><div class="card" id="parcard"></div>
   <div class="card btns"><button class="pri" id="savec" style="line-height:1.3">บันทึกสนามนี้เข้าคลัง<br><small style="font-weight:400;font-size:.8em;opacity:.9">(ยืนยันว่าถูกต้อง)</small></button></div>${WZ===1?wzFoot(1):''}`;
 }
 function rPeople(){
@@ -530,31 +534,41 @@ function rSet(){
   ${RO?'':'<div class="card btns"><button class="pri" id="wzgo">ตั้งค่ารอบใหม่ทีละขั้น</button></div>'}<div class="card btns" style="flex-direction:column"><button class="sec" id="goh">ประวัติรอบที่ผ่านมา</button>${STANDALONE()?'':'<button class="sec" id="fs">เต็มจอ / ออกจากเต็มจอ</button>'}</div>
   <div class="card" style="text-align:center"><h2 style="font-size:16px;margin-bottom:4px">เกี่ยวกับแอป</h2><p style="margin:0">สกอร์กอล์ฟกับเพื่อน</p><p style="margin:0">พัฒนาโดย <b>Rerk Yanil</b></p><p style="margin:0"><a href="#" id="mail" style="color:inherit">rerk.th<span>@</span>gmail.com</a></p><p class="mute" style="margin:4px 0 0">© 2026 · เวอร์ชัน ${APPV}</p></div>`;
 }
-function chk(){const n=S.holes,P=S.par.slice(0,n),I=S.si.slice(0,n),sum=a=>a.reduce((x,y)=>x+y,0),cnt=v=>P.filter(x=>x===v).length,w=[];
-  const tot=sum(P),out=sum(P.slice(0,9)),inn=n===18?sum(P.slice(9,18)):0;
+const isSet=j=>!S.ps||S.ps[j]!==false;
+function chk(){const n=S.holes,ix=[...Array(n).keys()].filter(isSet),P=ix.map(j=>S.par[j]),sum=a=>a.reduce((x,y)=>x+y,0),cnt=v=>P.filter(x=>x===v).length,w=[];
+  const tot=sum(P),out=sum(ix.filter(j=>j<9).map(j=>S.par[j])),inn=sum(ix.filter(j=>j>=9).map(j=>S.par[j])),filled=ix.length;
   if(P.some(x=>x<3||x>6))w.push('มีหลุมที่ Par ไม่อยู่ระหว่าง 3–6');
-  if(n===18&&(tot<68||tot>73))w.push('Par รวม '+tot+' ผิดปกติ (สนามทั่วไป 70–72)');
-  return{tot,out,inn,p3:cnt(3),p4:cnt(4),p5:cnt(5),w}}
+  if(n===18&&filled===18&&(tot<68||tot>73))w.push('Par รวม '+tot+' ผิดปกติ (สนามทั่วไป 70–72)');
+  return{tot,out,inn,p3:cnt(3),p4:cnt(4),p5:cnt(5),w,filled,n}}
 function curC(){return allC().find(c=>c.id===S.cid)}
-function ckR(){const e=$('ck');if(!e)return;const k=chk(),c=curC(),st=c&&c.ok?`<b class="pos">ยืนยันแล้ว</b> โดย ${esc(c.by||'-')} · ${esc(c.at||'')}`:`<b class="neg">ยังไม่ยืนยัน</b>${c&&c.src?' · ข้อมูลจาก '+esc(c.src):''}`;
+function ckR(){const e=$('ck');if(!e)return;const k=chk(),c=curC(),st=c&&c.ok?`<b class="pos">ยืนยันแล้ว</b> โดย ${esc(c.by||'-')} · ${esc(c.at||'')}`:S.cid?`<b class="neg">ยังไม่ยืนยัน</b>${c&&c.src?' · ข้อมูลจาก '+esc(c.src):''}`:'<b>สนามที่ตั้งเอง</b>';
   e.innerHTML=`<h2>ตรวจสอบสนาม</h2><p class="mute" style="margin:0 0 6px">${S.cid?esc(c?c.n:S.course)+' · ':''}${st}</p>
-  <div class="net"><div>Par รวม<b>${k.tot}</b></div><div>หน้า / หลัง<b>${k.out}${S.holes===18?' / '+k.inn:''}</b></div><div>Par 3 · 4 · 5<b>${k.p3} · ${k.p4} · ${k.p5}</b></div></div>
-  ${k.w.length?`<p class="neg" style="margin:8px 0 0">${k.w.map(esc).join('<br>')}</p>`:'<p class="pos" style="margin:8px 0 0">ไม่พบจุดผิดปกติ เทียบกับสกอร์การ์ดของสนามอีกครั้ง แล้วกดบันทึกด้านล่าง</p>'}`}
-function cres(){const q=norm(($('cq')||{}).value),e=$('cres');if(!e)return;if(!q){e.innerHTML='';return}
+  ${k.w.length?`<p class="neg" style="margin:8px 0 0">${k.w.map(esc).join('<br>')}</p>`:k.filled<k.n?`<p class="mute" style="margin:8px 0 0">กรอก Par อีก ${k.n-k.filled} หลุม แล้วกดบันทึกด้านล่าง</p>`:'<p class="pos" style="margin:8px 0 0">ไม่พบจุดผิดปกติ เทียบกับสกอร์การ์ดของสนามอีกครั้ง แล้วกดบันทึกด้านล่าง</p>'}`;updParUI()}
+function parBar(){const k=chk();return `<b>Par รวม ${k.tot}</b> · หน้า ${k.out}${k.n===18?' / หลัง '+k.inn:''}<br>P3 ${k.p3} · P4 ${k.p4} · P5 ${k.p5} · กรอกแล้ว <b>${k.filled}/${k.n}</b>${k.w.length?'<br>⚠ '+k.w.map(esc).join(' · '):''}`}
+function parRows(){const n=NH(),row=j=>{const set=isSet(j),v=S.par[j],oth=set&&![3,4,5].includes(v);return `<div class="prw"><span class="${set?'':'un'}">หลุม ${j+1}${set?'':' –'}</span><div class="seg">${[3,4,5].map(x=>`<button data-hp="${j}" data-hv="${x}" class="${set&&v===x?'on':''}" aria-label="หลุม ${j+1} Par ${x}">${x}</button>`).join('')}<button data-ho="${j}" class="oth${oth?' on':''}">${oth?v:'อื่น'}</button></div></div>`},sub=(a,b,t)=>{const ix=[...Array(b-a).keys()].map(x=>x+a).filter(isSet);return `<div class="psub">${t} ${ix.reduce((s,j)=>s+S.par[j],0)}${ix.length<b-a?` <small class="mute">(กรอก ${ix.length}/${b-a})</small>`:''}</div>`};
+  const blank=[...Array(n).keys()].filter(j=>!isSet(j)).length;
+  return `<h2>Par แต่ละหลุม</h2><p class="mute" style="margin:0 0 6px">แตะ 3 / 4 / 5 ของแต่ละหลุม · Par อื่น เช่น 6 กด "อื่น"</p>${blank?`<button class="sec" id="fill4" style="width:100%;min-height:48px;margin:4px 0 8px">เติม Par 4 ในหลุมที่ยังว่าง (${blank} หลุม)</button>`:''}
+  ${[...Array(Math.min(9,n)).keys()].map(row).join('')}${sub(0,Math.min(9,n),n===18?'รวมหน้า 9':'รวม')}${n===18?[...Array(9).keys()].map(x=>row(x+9)).join('')+sub(9,18,'รวมหลัง 9'):''}`}
+function updParUI(){const b=$('parsum'),c=$('parcard');if(b){const k=chk();b.innerHTML=parBar();b.classList.toggle('wn',k.w.length>0)}if(c)c.innerHTML=parRows()}
+function setPar(j,v){S.par[j]=v;if(S.ps){S.ps[j]=true;if(S.ps.every(Boolean))delete S.ps}saveS();ckR()}
+function newCourse(name,ok){if(!ok&&S.sc.some(r=>r&&r.some(v=>v!=null))){ask('รอบนี้กรอกสกอร์ไปแล้ว ถ้าตั้งสนามใหม่ Par จะเปลี่ยนและผลเงินจะคำนวณใหม่ ทำต่อไหม?',()=>newCourse(name,true));return}
+  S.course=name;S.cid='';S.holes=S.holes||18;S.ps=Array(18).fill(false);saveS();render();setTimeout(()=>{const c=$('parcard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},60);toast('ตั้งชื่อสนามแล้ว แตะ Par ทีละหลุม')}
+function cres(){const raw=(($('cq')||{}).value||'').trim(),q=norm(raw),e=$('cres');if(!e)return;if(!q){e.innerHTML='';return}
   const L=allC().filter(c=>norm(c.n+c.th+(c.a||'')).includes(q)).slice(0,12);
-  e.innerHTML=L.length?L.map(c=>`<button class="sec" data-cid="${esc(c.id)}" style="width:100%;text-align:left;margin-top:6px;padding:8px 12px;line-height:1.3">${esc(c.n)}${c.th?`<br><small class="mute">${esc(c.th)}</small>`:''}${c.ok?' <small class="pos">✓ ยืนยันแล้ว</small>':''}</button>`).join(''):'<p class="mute">ไม่พบสนามนี้ พิมพ์ชื่อสนามในช่องชื่อสนาม กรอก Par แล้วกดบันทึกเข้าคลังได้เลย</p>'}
-function pickCourse(id,ok){const c=allC().find(x=>x.id===id);if(!c)return;if(!ok&&S.sc.some(r=>r&&r.some(v=>v!=null))){ask('รอบนี้กรอกสกอร์ไปแล้ว ถ้าเปลี่ยนเป็น '+esc(c.n)+' Par จะเปลี่ยนและผลเงินจะคำนวณใหม่ เปลี่ยนสนามไหม?',()=>pickCourse(id,true));return}S.cid=id;S.course=c.n;S.holes=18;S.par=Array.from({length:18},(_,j)=>c.par[j]||4);S.si=Array.from({length:18},(_,j)=>c.si[j]||j+1);saveS();render();toast('ใส่ Par ของ '+c.n+' แล้ว')}
+  e.innerHTML=L.length?L.map(c=>`<button class="sec" data-cid="${esc(c.id)}" style="width:100%;text-align:left;margin-top:6px;padding:8px 12px;line-height:1.3">${esc(c.n)}${c.th?`<br><small class="mute">${esc(c.th)}</small>`:''}${c.ok?' <small class="pos">✓ ยืนยันแล้ว</small>':''}</button>`).join('')+`<button class="wzs" data-newc="${esc(raw)}" style="margin:8px 0 4px">ไม่ใช่สนามที่หา? ตั้งสนาม "${esc(raw)}" เอง</button>`
+  :`<div class="nf"><b>ไม่เจอในคลัง ไม่เป็นไร 🙂</b><p style="margin:4px 0 10px">ตั้งสนาม "${esc(raw)}" เองได้ใน 1 นาที แค่แตะ Par ทีละหลุม</p><button class="pri" data-newc="${esc(raw)}" style="width:100%;min-height:50px">ตั้งสนามนี้เอง ›</button></div>`}
+function pickCourse(id,ok){const c=allC().find(x=>x.id===id);if(!c)return;if(!ok&&S.sc.some(r=>r&&r.some(v=>v!=null))){ask('รอบนี้กรอกสกอร์ไปแล้ว ถ้าเปลี่ยนเป็น '+esc(c.n)+' Par จะเปลี่ยนและผลเงินจะคำนวณใหม่ เปลี่ยนสนามไหม?',()=>pickCourse(id,true));return}S.cid=id;S.course=c.n;S.holes=18;S.par=Array.from({length:18},(_,j)=>c.par[j]||4);S.si=Array.from({length:18},(_,j)=>c.si[j]||j+1);delete S.ps;saveS();render();toast('ใส่ Par ของ '+c.n+' แล้ว')}
 let ccOn=false;
 function watchCourses(){if(ccOn)return;ccOn=true;loadFB().then(()=>db.ref('courses').on('value',s=>{CC=s.val()||{};if(V==='course'){ckR();cres()}},()=>{})).catch(()=>{ccOn=false})}
 function saveCourse(){const n=S.course.trim();if(!n){toast('ใส่ชื่อสนามก่อน');return}
-  const k=chk();if(k.w.length&&!confirmBad){confirmBad=true;toast('ยังมีจุดผิดปกติ ถ้าแน่ใจว่าถูก กดบันทึกอีกครั้ง');return}
+  const k=chk();if(k.filled<k.n){toast('กรอก Par ให้ครบ '+k.n+' หลุมก่อน (ยังขาด '+(k.n-k.filled)+')');const c=$('parcard');if(c)c.scrollIntoView({behavior:'smooth'});return}if(k.w.length&&!confirmBad){confirmBad=true;toast('ยังมีจุดผิดปกติ ถ้าแน่ใจว่าถูก กดบันทึกอีกครั้ง');return}
   const me=load('golfScore.me','');
   $('dlg').innerHTML=`<div class="dlg"><div class="card"><h3>บันทึกสนามเข้าคลัง</h3><p class="mute">ทุกคนที่ใช้แอปจะเห็นสนามนี้ ใส่ชื่อของคุณเพื่อบอกว่าใครเป็นคนตรวจ</p><input id="who" value="${esc(me)}" placeholder="ชื่อผู้ตรวจ"><div class="btns"><button class="sec" id="no">ยกเลิก</button><button class="pri" id="yes">บันทึก</button></div></div></div>`;
   $('no').onclick=()=>busy('');
   $('yes').onclick=async()=>{const who=$('who').value.trim()||'ไม่ระบุ';save('golfScore.me',who);busy('กำลังบันทึก…');
     try{await loadFB();await signIn();const c=curC();let id=S.cid&&!S.cid.startsWith('local-')&&c&&c.n===n?S.cid:(norm(n).replace(/[^a-z0-9ก-๙]/g,'').slice(0,30)||'c')+'-'+rnd(4);
       await db.ref('courses/'+id).set({n,th:(c&&c.id===id&&c.th)||'',a:(c&&c.id===id&&c.a)||'',src:(c&&c.id===id&&c.src)||'ผู้ใช้',par:S.par.slice(0,18),si:S.si.slice(0,18),holes:S.holes,ok:true,by:who,at:today()});
-      S.cid=id;confirmBad=false;saveS();busy('');toast('บันทึกเข้าคลังแล้ว');render()}catch(e){busy('');toast('บันทึกไม่สำเร็จ ('+(e&&e.code||e)+')')}}}
+      S.cid=id;delete S.ps;confirmBad=false;saveS();busy('');toast('บันทึกเข้าคลังแล้ว');render()}catch(e){busy('');toast('บันทึกไม่สำเร็จ ('+(e&&e.code||e)+')')}}}
 let confirmBad=false;
 function rHist(){
   $('v-hist').innerHTML=(RR.length?`<div class="card"><h2>รอบออนไลน์</h2>${RR.slice(0,20).map(r=>`<div class="pl"><div class="nm">${esc(r.c||'ไม่ระบุสนาม')}<small>${esc(r.d||'')}${r.o?' · ผมสร้าง':''}</small></div><a class="sec" style="display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:inherit;text-decoration:none" href="#e/${esc(r.v)}/${esc(r.e)}" onclick="setTimeout(()=>location.reload(),50)">เปิด</a><button class="sec" data-rd="${esc(r.v)}" style="margin-left:6px;padding:0 12px">ลบ</button></div>`).join('')}</div>`:'')+`<div class="card"><h2>รอบที่บันทึกไว้</h2>${H.length?H.map((h,k)=>{const r=stats(h).sort((a,b)=>a.g-b.g);return `<div class="pl"><div class="nm">${esc(h.course||'ไม่ระบุสนาม')}<small>${esc(h.date)} · ${r.map(x=>esc(x.n)+' '+x.g).join(', ')}${h.bet&&h.bet.on?'<br>'+money(h).net.map((v,i)=>esc(h.players[i].n)+' '+baht(v)).join(', '):''}</small></div><button class="sec" data-hd="${k}" aria-label="ลบ">ลบ</button></div>`}).join(''):'<p class="mute">ยังไม่มีรอบที่บันทึก กด "จบรอบ" ในหน้าอันดับเพื่อเก็บสกอร์ไว้ที่นี่</p>'}</div>`;
@@ -564,7 +578,7 @@ let WZ=null;
 function wzBar(n){return `<div class="wzbar">${['① สนาม','② ผู้เล่น','③ แชร์'].map((t,k)=>`<div class="${k+1===n?'on':k+1<n?'ok':''}">${k+1<n?'✓ ':''}${t}</div>`).join('')}</div>`}
 function wzFoot(n){const nx=['','ถัดไป: ผู้เล่น ›','ถัดไป: แชร์ ›'][n];return `<div class="wzf">${n>1?'<button class="sec" id="wzb" aria-label="ย้อนกลับ">‹ ย้อน</button>':'<span></span>'}<button class="pri" id="wzn">${nx}</button></div><button class="wzs" id="wzs">ข้าม ไปกรอกสกอร์</button>`}
 function startWiz(){WZ=1;show('course',true)}
-function wzReady(){const req=[],warn=[];if(!(S.course||'').trim())req.push(['ยังไม่ได้เลือกสนาม',1]);if(S.players.length<2)req.push(['ต้องมีผู้เล่นอย่างน้อย 2 คน',2]);
+function wzReady(){const req=[],warn=[];if(!(S.course||'').trim())req.push(['ยังไม่ได้เลือกสนาม',1]);if(S.players.length<2)req.push(['ต้องมีผู้เล่นอย่างน้อย 2 คน',2]);{const k=chk();if(k.filled<k.n)req.push(['Par ยังกรอกไม่ครบ ('+k.filled+'/'+k.n+')',1])}
   if(S.players.some(p=>/^เพื่อน \d+$/.test(p.n)))warn.push('ยังมีชื่อผู้เล่นค่าเริ่มต้น (เพื่อน 1…)');const c=curC();if(S.course&&!(c&&c.ok))warn.push('สนามนี้ยังไม่ยืนยัน เทียบ Par กับสกอร์การ์ดที่สนามด้วย');return{req,warn}}
 function rWiz(){const e=$('v-wiz');
   if(WZ===3){e.innerHTML=wzBar(3)+`<div class="card"><h2>เล่นแบบไหน?</h2>${MODE==='edit'?'<p class="pos">รอบนี้ออนไลน์อยู่แล้ว เพื่อนในก๊วนดูและช่วยกรอกได้</p><button class="pri wbig" id="wzl">ถัดไป ›</button>':`<button class="pri wbig" id="wzl">เล่นในเครื่องนี้<small>คนเดียวกรอกสกอร์ให้ทุกคน</small></button><button class="sec wbig" id="wzo">สร้างรอบออนไลน์ ส่ง LINE<small>เพื่อนดูสด หรือช่วยกันกรอก</small></button>`}</div><div class="wzf"><button class="sec" id="wzb">‹ ย้อน</button><span></span></div><button class="wzs" id="wzs">ข้าม ไปกรอกสกอร์</button>`;return}
@@ -636,6 +650,11 @@ var H_onclick=e=>{const ml=e.target.closest('#mail');if(ml){e.preventDefault();l
   else if(b.id==='wzgo')startWiz();
   else if(b.id&&b.id.startsWith('wz'))wzAct(b.id);
   else if(b.dataset.cid){pickCourse(b.dataset.cid)}
+  else if(b.dataset.newc!=null){newCourse(b.dataset.newc)}
+  else if(b.dataset.hp!=null){setPar(+b.dataset.hp,+b.dataset.hv)}
+  else if(b.id==='fill4'){for(let j=0;j<NH();j++)if(!isSet(j))setPar(j,4)}
+  else if(b.dataset.ho!=null){const j=+b.dataset.ho;$('dlg').innerHTML=`<div class="dlg"><div class="card"><h3>Par หลุม ${j+1}</h3><input id="pov" type="number" inputmode="numeric" min="2" max="7" value="${isSet(j)?S.par[j]:6}"><div class="btns"><button class="sec" id="no">ยกเลิก</button><button class="pri" id="yes">ตกลง</button></div></div></div>`;
+    $('no').onclick=()=>busy('');$('yes').onclick=()=>{const v=+$('pov').value;if(v>=2&&v<=7){busy('');setPar(j,v)}else toast('ใส่ Par 2–7')};setTimeout(()=>{const x=$('pov');if(x)x.select()},50)}
   else if(b.dataset.del!=null&&S.players.length>1){const i=+b.dataset.del;ask('ลบ '+esc(S.players[i].n)+' และสกอร์ของเขา?',()=>{const id=S.players[i].id;for(const k in S.pair)if(k.split('|').includes(id))delete S.pair[k];S.players.splice(i,1);S.sc.splice(i,1);saveS();cset('sc/'+id,null);render()})}
   else if(b.id==='newr')ask('ล้างสกอร์ทั้งหมดของรอบนี้? (ผู้เล่นและ Par ยังอยู่)',()=>{S.sc=[];fix();S.cur=0;S.date=today();saveS();cset('sc',null);show('play')})};
 $('v-wiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.wzgo){WZ=+b.dataset.wzgo;show(WZ===1?'course':'people',true);return}if(b.id)wzAct(b.id)};
