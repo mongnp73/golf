@@ -51,10 +51,10 @@ header{background:var(--g);color:#fff;padding:max(6px,env(safe-area-inset-top)) 
 header .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px}
 [hidden]{display:none!important}
 header h1{max-width:640px;margin:2px auto 0;text-align:center;line-height:1.2}header h1 #cn{display:block;font-size:clamp(18px,2.6dvh,24px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header .hb{display:flex;gap:2px;flex:1;justify-content:space-between}header .hb button{background:none;color:#fff;width:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:10px}header .hb button.on{background:#ffffff2e}header .hb svg{width:22px;height:22px}
+header .hb{display:flex;gap:2px;flex:1;justify-content:space-between}header .hb button{background:none;color:#fff;width:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:10px}header .hb button.on{background:#ffffff2e}header .hb svg{width:24px;height:24px}
 header small{display:block;font-weight:400;font-size:13px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header #dot{margin-right:6px}
 .flag{width:20px;height:26px;flex:none}
-header .hb button{flex:1 1 0;max-width:52px;min-width:0;width:auto;min-height:44px;position:relative}
+header .hb button{flex:1 1 0;max-width:64px;min-width:0;width:auto;min-height:44px;position:relative}
 #shdot{position:absolute;top:6px;right:5px;width:9px;height:9px;border-radius:50%;background:#3ddc84;border:2px solid var(--g)}
 #cnb{background:none;color:#fff;border:0;padding:2px 6px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:6px;max-width:100%;min-height:36px;font:inherit;cursor:pointer}
 #cnb #cn{min-width:0}#cnb #pen{width:20px;height:20px;flex:none;opacity:.9}
@@ -69,14 +69,12 @@ body.ro #cnb,body.ro #nav [data-v=course]{pointer-events:none}body.ro #nav [data
 <div class="hb" id="nav">
 <button data-v="course" aria-label="สนาม"><svg viewBox="0 0 24 24" fill="none"><path d="M7 2.5v19" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M8 3.2l11 3.6L8 10.4z" fill="#ffd23f"/><ellipse cx="7" cy="21.3" rx="4.5" ry="1.3" fill="#ffffff66"/></svg></button>
 <button data-v="people" aria-label="ผู้เล่นและอันดับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20v-.5A5.5 5.5 0 0 1 8 14h2"/><path d="M15 21v-4M18.5 21v-8M22 21v-6"/></svg></button>
-<button id="sh" aria-label="แชร์รอบออนไลน์ให้เพื่อน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h2a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="15.5" cy="9" r="2.5"/><path d="M15 14h1a4 4 0 0 1 4 4"/><path d="M17 3h5v5M22 3l-5 5"/></svg><i id="shdot" hidden></i></button>
 <button data-v="play" class="on" aria-label="หน้าหลัก"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button>
+<button id="sh" aria-label="แชร์รอบออนไลน์ให้เพื่อน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h2a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="15.5" cy="9" r="2.5"/><path d="M15 14h1a4 4 0 0 1 4 4"/><path d="M17 3h5v5M22 3l-5 5"/></svg><i id="shdot" hidden></i></button>
 <button data-v="set" aria-label="ตั้งค่า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 2.6h3.4l.5 2.6 1.6.9 2.5-.9 1.7 2.9-2 1.7v1.9l2 1.7-1.7 2.9-2.5-.9-1.6.9-.5 2.6h-3.4l-.5-2.6-1.6-.9-2.5.9-1.7-2.9 2-1.7v-1.9l-2-1.7 1.7-2.9 2.5.9 1.6-.9z" stroke-linejoin="round"/><circle cx="12" cy="12" r="3"/></svg></button>
-<button id="hlp" aria-label="คู่มือการใช้งาน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg></button>
-<button id="fsb" aria-label="เต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
 </div>
-<h1 id="ttl"><button id="cnb" aria-label="จัดการสนาม"><span id="cn">ก๊วนเพื่อน</span><svg id="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><small><i id="dot" hidden></i><span id="mb" hidden></span><span id="sub"></span></small></h1>
+<h1 id="ttl"><div class="trow"><button id="fsb" aria-label="เต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="cnb" aria-label="จัดการสนาม"><span id="cn">ก๊วนเพื่อน</span><svg id="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button id="hlp" aria-label="คู่มือการใช้งาน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg></button></div><small><i id="dot" hidden></i><span id="mb" hidden></span><span id="sub"></span></small></h1>
 </header>
 
 <style>
@@ -108,6 +106,7 @@ body.ro #cnb,body.ro #nav [data-v=course]{pointer-events:none}body.ro #nav [data
 .sgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0 4px}.sgrid button{min-height:48px;font-size:18px;background:var(--g2);border-radius:10px}.sgrid button.on{background:var(--g);color:#fff;font-weight:700}
 .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 0}.tabs2 button{min-height:46px;font-size:17px;background:var(--g2);border-radius:12px}.tabs2 button.on{background:var(--g);color:#fff;font-weight:700}
 body.sa #fsb{visibility:hidden}
+.trow{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px}.trow>#fsb,.trow>#hlp{background:none;color:#fff;border:0;width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:10px}.trow>#fsb svg,.trow>#hlp svg{width:24px;height:24px}
 .wzlab{margin:12px 0 0;font-size:14px;font-weight:600;color:#7a5d00}
 #wzn,#wzl{background:var(--acc);color:#3a2e00;font-weight:700}
 .wzf{display:grid;grid-template-columns:auto 1fr;gap:8px;margin:12px 0 4px;position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0 max(8px,env(safe-area-inset-bottom));box-shadow:0 -8px 12px -10px #0003}.wzf button{min-height:54px;font-size:18px}
@@ -419,7 +418,7 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPV='20261212225810';let updShown=false;
+const APPV='20261212230542';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
   d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>{save(K,S);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}}).catch(()=>{})}
@@ -615,7 +614,7 @@ function show(v,keep){if(RO&&v==='course')return;if(!keep)WZ=null;V=v;document.b
 function ask(msg,ok){$('dlg').innerHTML=`<div class="dlg"><div class="card"><p>${msg}</p><div class="btns"><button class="sec" id="no">ยกเลิก</button><button class="pri" id="yes">ตกลง</button></div></div></div>`;
   $('no').onclick=()=>$('dlg').innerHTML='';$('yes').onclick=()=>{$('dlg').innerHTML='';ok()}}
 
-$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='fsb'){goFull();return}if(b.dataset.v==='people'){show(S.sc.some(r=>r&&r.some(v=>v!=null))?'board':'people');return}if(b.dataset.v)show(b.dataset.v)};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='people'){show(S.sc.some(r=>r&&r.some(v=>v!=null))?'board':'people');return}if(b.dataset.v)show(b.dataset.v)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-pt]');if(t){e.stopPropagation();show(t.dataset.pt)}},true);
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
 async function goFull(){try{if(document.fullscreenElement){noAutoFS=true;await document.exitFullscreen();return}noAutoFS=false;
@@ -674,7 +673,7 @@ $('v-wiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.data
 for(const id of ['v-set','v-course','v-people']){const el=$(id);el.oninput=H_oninput;el.onkeydown=H_onkeydown;el.onchange=H_onchange;el.onclick=H_onclick}
 $('cnb').onclick=()=>{if(!RO)show('course')};
 function openHelp(){const f=$('hlpf');if(!f.src)f.src='manual.html?emb=1';else try{f.contentWindow.location.hash=''}catch(e){f.src='manual.html?emb=1'}$('help').hidden=false}
-$('hlp').onclick=openHelp;$('hlpx').onclick=()=>{$('help').hidden=true};
+$('hlp').onclick=openHelp;$('fsb').onclick=goFull;$('hlpx').onclick=()=>{$('help').hidden=true};
 async function delRound(v,online){const r=RR.find(x=>x.v===v);if(!r)return;
   if(online){busy('กำลังลบสกอร์ออนไลน์…');try{await loadFB();const uid=await signIn();await db.ref('owners/'+v+'/'+uid).set(r.o);await db.ref('rounds/'+v).remove()}catch(e){busy('');toast('ลบออนไลน์ไม่สำเร็จ ('+(e&&e.code||e)+')');return}}
   RR=RR.filter(x=>x.v!==v);save(KR,RR);busy('');toast(online?'ลบรอบออนไลน์แล้ว':'ลบออกจากรายการแล้ว');
