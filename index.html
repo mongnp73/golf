@@ -101,8 +101,9 @@ body.ro #cnb,body.ro #nav [data-v=course]{pointer-events:none}body.ro #nav [data
 .seg{display:flex;gap:6px}.seg button{min-width:46px;min-height:44px;background:var(--g2);font-size:18px;border-radius:10px;padding:0 6px}.seg button.oth{font-size:15px;min-width:52px}.seg button.on{background:var(--g);color:#fff}
 .psub{text-align:right;padding:8px 0 10px;font-weight:700}.nf{background:#eaf6ee;border:2px dashed var(--g);border-radius:14px;padding:12px;margin-top:8px}
 .ctl .sc.b-dbl{background:var(--g2);color:#4A5550;border:3px solid var(--blue)}
-.wzbar{display:flex;gap:6px;margin:10px 0 0}.wzbar div{flex:1;text-align:center;padding:8px 4px;border-radius:12px;background:var(--g2);font-size:14px;font-weight:600;color:var(--mute)}
-.wzbar div.on{background:var(--acc);color:#3a2e00;font-weight:700}.wzbar div.ok{background:#fff3c4;color:#6b5200}
+.wzbar{display:flex;gap:6px;margin:10px 0 0}.wzbar button{flex:1;min-height:44px;border:0;text-align:center;padding:8px 4px;border-radius:12px;background:var(--g2);font-size:14px;font-weight:600;color:var(--mute)}
+.wzbar button.on{background:var(--acc);color:#3a2e00;font-weight:700}.wzbar button.ok{background:#fff3c4;color:#6b5200}
+.wzdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f0a400;vertical-align:middle;margin-left:2px}
 .wzlab{margin:12px 0 0;font-size:14px;font-weight:600;color:#7a5d00}
 #wzn,#wzl{background:var(--acc);color:#3a2e00;font-weight:700}
 .wzf{display:grid;grid-template-columns:auto 1fr;gap:8px;margin:12px 0 4px;position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0 max(8px,env(safe-area-inset-bottom));box-shadow:0 -8px 12px -10px #0003}.wzf button{min-height:54px;font-size:18px}
@@ -414,7 +415,7 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPV='20261212224153';let updShown=false;
+const APPV='20261212224738';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
   d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>{save(K,S);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}}).catch(()=>{})}
@@ -436,7 +437,7 @@ function fsHints(){
   if(IN_LINE){const u=location.origin+location.pathname+'?openExternalBrowser=1'+location.hash;bar('line',`<span>เปิดใน Chrome เพื่อใช้เต็มจอ</span><a class="go" href="${esc(u)}">เปิด</a>`);return}
   if(IOS&&!STANDALONE())bar('ios','<span>เต็มจอบน iPhone: กดปุ่มแชร์ของ Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</span>')}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-function boot(){setTimeout(checkUpd,2500);$('sh').onclick=shareDlg;setTimeout(fsHints,1500);const r=parseHash();if(r.m==='local'){if(!S.course&&!S.sc.some(x=>x&&x.some(v=>v!=null))&&!load('golfScore.wzDone',false)){WZ=1;show('course',true);return}render();return}joinRound(r);render();if(load('golfScore.wzReady',false)){localStorage.removeItem('golfScore.wzReady');WZ=4;show('wiz',true)}}
+function boot(){setTimeout(checkUpd,2500);$('sh').onclick=shareDlg;setTimeout(fsHints,1500);const r=parseHash();if(r.m==='local'){if(load('golfScore.wzStep3',false)){localStorage.removeItem('golfScore.wzStep3');WZV=new Set([1,2]);WZC=false;WZ=3;show('wiz',true);return}if(!S.course&&!S.sc.some(x=>x&&x.some(v=>v!=null))&&!load('golfScore.wzDone',false)){WZ=1;show('course',true);return}render();return}joinRound(r);render();if(load('golfScore.wzReady',false)){localStorage.removeItem('golfScore.wzReady');WZV=new Set([1,2,3]);WZC=true;WZ=4;show('wiz',true)}}
 
 const uid=()=>Math.random().toString(36).slice(2,8);
 const fix=()=>{S.players.forEach((p,i)=>{p.id=p.id||uid();S.sc[i]=S.sc[i]||Array(18).fill(null)});S.bet=S.bet||{on:true,amt:20,b:2,e:4};S.pair=S.pair||{}};fix();
@@ -577,26 +578,30 @@ function rHist(){
 }
 
 let WZ=null;
-function wzBar(n){return `<div class="wzlab">🛠 โหมดตั้งค่ารอบ · ขั้น ${n} จาก 3</div><div class="wzbar" style="margin-top:6px">${['① สนาม','② ผู้เล่น','③ แชร์'].map((t,k)=>`<div class="${k+1===n?'on':k+1<n?'ok':''}">${k+1<n?'✓ ':''}${t}</div>`).join('')}</div>`}
+let WZV=new Set(),WZC=false;
+function wzOk(k){if(k===1){const c=chk();return !!(S.course||'').trim()&&c.filled>=c.n}if(k===2)return S.players.length>=2;return WZC||MODE==='edit'}
+function wzBar(n){if(n>=1&&n<=3)WZV.add(n);return `<div class="wzlab">🛠 โหมดตั้งค่ารอบ · ${n<=3?'ขั้น '+n+' จาก 3 · แตะแถบเพื่อไปขั้นไหนก็ได้':'ตรวจความพร้อม'}</div><div class="wzbar" style="margin-top:6px">${['① สนาม','② ผู้เล่น','③ แชร์'].map((t,k)=>{const j=k+1,ok=wzOk(j),miss=!ok&&WZV.has(j)&&j!==n;return `<button data-wzj="${j}" class="${j===n?'on':ok&&WZV.has(j)?'ok':''}">${ok&&WZV.has(j)&&j!==n?'✓ ':''}${t}${miss?' <i class="wzdot"></i>':''}</button>`}).join('')}</div>`}
+function wzJump(j){if(V==='people')commitNames();WZ=j;show(j===1?'course':j===2?'people':'wiz',true)}
 function wzFoot(n){const nx=['','ถัดไป: ผู้เล่น ›','ถัดไป: แชร์ ›'][n];return `<div class="wzf">${n>1?'<button class="sec" id="wzb" aria-label="ย้อนกลับ">‹ ย้อน</button>':'<span></span>'}<button class="pri" id="wzn">${nx}</button></div><button class="wzs" id="wzs">ข้าม ไปกรอกสกอร์</button>`}
-function startWiz(){WZ=1;show('course',true)}
+function startWiz(){WZV=new Set();WZC=false;WZ=1;show('course',true)}
 function wzReady(){const req=[],warn=[];if(!(S.course||'').trim())req.push(['ยังไม่ได้เลือกสนาม',1]);if(S.players.length<2)req.push(['ต้องมีผู้เล่นอย่างน้อย 2 คน',2]);{const k=chk();if(k.filled<k.n)req.push(['Par ยังกรอกไม่ครบ ('+k.filled+'/'+k.n+')',1])}
   if(S.players.some(p=>/^เพื่อน \d+$/.test(p.n)))warn.push('ยังมีชื่อผู้เล่นค่าเริ่มต้น (เพื่อน 1…)');const c=curC();if(S.course&&!(c&&c.ok))warn.push('สนามนี้ยังไม่ยืนยัน เทียบ Par กับสกอร์การ์ดที่สนามด้วย');return{req,warn}}
 function rWiz(){const e=$('v-wiz');
-  if(WZ===3){e.innerHTML=wzBar(3)+`<div class="card"><h2>เล่นแบบไหน?</h2>${MODE==='edit'?'<p class="pos">รอบนี้ออนไลน์อยู่แล้ว เพื่อนในก๊วนดูและช่วยกรอกได้</p><button class="pri wbig" id="wzl">ถัดไป ›</button>':`<button class="pri wbig" id="wzl">เล่นในเครื่องนี้<small>คนเดียวกรอกสกอร์ให้ทุกคน</small></button><button class="sec wbig" id="wzo">สร้างรอบออนไลน์ ส่ง LINE<small>เพื่อนดูสด หรือช่วยกันกรอก</small></button>`}</div><div class="wzf"><button class="sec" id="wzb">‹ ย้อน</button><span></span></div><button class="wzs" id="wzs">ข้าม ไปกรอกสกอร์</button>`;return}
+  if(WZ===3){e.innerHTML=wzBar(3)+`<div class="card"><h2>เล่นแบบไหน?</h2>${MODE==='edit'?'<p class="pos">รอบนี้ออนไลน์อยู่แล้ว เพื่อนในก๊วนดูและช่วยกรอกได้</p><button class="pri wbig" id="wzl">ถัดไป ›</button><button class="sec wbig" id="wzloc">เปลี่ยนเป็นเล่นในเครื่องนี้<small>ออกจากรอบออนไลน์ สนาม ผู้เล่น เงิน ยังอยู่</small></button>':`<button class="pri wbig" id="wzl">เล่นในเครื่องนี้<small>คนเดียวกรอกสกอร์ให้ทุกคน</small></button><button class="sec wbig" id="wzo">สร้างรอบออนไลน์ ส่ง LINE<small>เพื่อนดูสด หรือช่วยกันกรอก</small></button>`}</div><div class="wzf"><button class="sec" id="wzb">‹ ย้อน</button><span></span></div><button class="wzs" id="wzs">ข้าม ไปกรอกสกอร์</button>`;return}
   const k=wzReady(),c=chk(),pr=S.players.flatMap((a,i)=>S.players.slice(i+1).map((b,x)=>pairOf(S,i,i+1+x))).filter(p=>p.d).length;
-  e.innerHTML=`<div class="card rdy" style="margin-top:12px"><h2 style="font-size:24px">${k.req.length?'ยังไม่พร้อม':'✅ พร้อมเล่น'}</h2>
+  e.innerHTML=wzBar(4)+`<div class="card rdy" style="margin-top:12px"><h2 style="font-size:24px">${k.req.length?'ยังไม่พร้อม':'✅ พร้อมเล่น'}</h2>
   <ul><li><b>สนาม:</b> ${esc(S.course||'-')}${S.course?' · Par '+c.tot:''} · ${S.holes} หลุม</li><li><b>ผู้เล่น ${S.players.length} คน:</b> ${S.players.map(p=>esc(p.n)).join(', ')}</li>
   <li><b>เงิน:</b> ${S.bet.on?S.bet.amt+' บาท/หลุม · เบอร์ดี้ ×'+S.bet.b+' · อีเกิ้ล ×'+S.bet.e:'ไม่คิดเงิน'}</li><li><b>แต้มต่อ:</b> ${pr?pr+' คู่':'ไม่มี'}</li><li><b>โหมด:</b> ${MODE==='edit'?'ออนไลน์ (ส่งลิงก์แล้วจากปุ่มแชร์)':'เล่นในเครื่องนี้'}</li></ul>
   ${k.req.map(([t,st])=>`<p class="neg" style="margin:6px 0">✗ ${t} <button class="sec" data-wzgo="${st}" style="min-height:40px;padding:0 12px;margin-left:6px">แก้</button></p>`).join('')}
   ${k.warn.map(t=>`<div class="warn">${t}</div>`).join('')}
-  ${k.req.length?'':'<button class="pri wbig" id="wzst" style="text-align:center">เริ่มหลุม 1</button>'}</div>`}
+  ${k.req.length?'':'<button class="pri wbig" id="wzst" style="text-align:center">เริ่มหลุม 1</button>'}</div><div class="wzf"><button class="sec" id="wzb">‹ ย้อน</button><span></span></div>`}
 function wzAct(id){
   if(id==='wzs'){WZ=null;save('golfScore.wzDone',true);show('play');return}
-  if(id==='wzb'){if(WZ===2){WZ=1;show('course',true)}else if(WZ===3){WZ=2;show('people',true)}return}
+  if(id==='wzb'){if(WZ===2){WZ=1;show('course',true)}else if(WZ===3){WZ=2;show('people',true)}else if(WZ===4){WZ=3;show('wiz',true)}return}
+  if(id==='wzloc'){ask('ออกจากรอบออนไลน์ แล้วเล่นในเครื่องนี้แทน? สนาม ผู้เล่น และเงิน ยังอยู่ · ลิงก์ที่ส่งไปแล้ว เพื่อนยังเปิดได้แต่จะไม่อัปเดตอีก',()=>{S.sc=[];fix();S.cur=0;save(K,S);save('golfScore.wzStep3',true);location.hash='';location.reload()});return}
   if(id==='wzn'){if(WZ===1){if(!(S.course||'').trim()){toast('เลือกหรือพิมพ์ชื่อสนามก่อน');return}WZ=2;show('people',true)}else if(WZ===2){commitNames();WZ=3;show('wiz',true)}return}
-  if(id==='wzl'){WZ=4;show('wiz',true);return}
-  if(id==='wzo'){save('golfScore.wzReady',true);createRound();return}
+  if(id==='wzl'){WZC=true;WZ=4;show('wiz',true);return}
+  if(id==='wzo'){WZC=true;save('golfScore.wzReady',true);createRound();return}
   if(id==='wzst'){WZ=null;save('golfScore.wzDone',true);S.cur=0;saveS();show('play');return}}
 let V='play',HALF=null;
 function subT(){let d=S.date;try{d=new Date(S.date+'T00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'2-digit'})}catch(e){}$('cn').textContent=S.course||'ก๊วนเพื่อน';$('sub').textContent=d;$('shdot').hidden=MODE==='local';const mb=$('mb');if(MODE==='local'){mb.hidden=true}else{mb.hidden=false;const k=MODE==='view'?'v':LOCKED?'l':'e';mb.className='mb mb-'+k;mb.innerHTML=(k==='v'?IC.eye+'ดูอย่างเดียว':k==='l'?IC.lock+'ล็อกแล้ว':IC.pen+'กรอกสกอร์')}}
@@ -650,6 +655,7 @@ var H_onclick=e=>{const ml=e.target.closest('#mail');if(ml){e.preventDefault();l
   else if(b.id==='goh')show('hist');
   else if(b.id==='fs')goFull();
   else if(b.id==='wzgo')startWiz();
+  else if(b.dataset.wzj){wzJump(+b.dataset.wzj)}
   else if(b.id&&b.id.startsWith('wz'))wzAct(b.id);
   else if(b.dataset.cid){pickCourse(b.dataset.cid)}
   else if(b.dataset.newc!=null){newCourse(b.dataset.newc)}
@@ -659,7 +665,7 @@ var H_onclick=e=>{const ml=e.target.closest('#mail');if(ml){e.preventDefault();l
     $('no').onclick=()=>busy('');$('yes').onclick=()=>{const v=+$('pov').value;if(v>=2&&v<=7){busy('');setPar(j,v)}else toast('ใส่ Par 2–7')};setTimeout(()=>{const x=$('pov');if(x)x.select()},50)}
   else if(b.dataset.del!=null&&S.players.length>1){const i=+b.dataset.del;ask('ลบ '+esc(S.players[i].n)+' และสกอร์ของเขา?',()=>{const id=S.players[i].id;for(const k in S.pair)if(k.split('|').includes(id))delete S.pair[k];S.players.splice(i,1);S.sc.splice(i,1);saveS();cset('sc/'+id,null);render()})}
   else if(b.id==='newr')ask('ล้างสกอร์ทั้งหมดของรอบนี้? (ผู้เล่นและ Par ยังอยู่)',()=>{S.sc=[];fix();S.cur=0;S.date=today();saveS();cset('sc',null);show('play')})};
-$('v-wiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.wzgo){WZ=+b.dataset.wzgo;show(WZ===1?'course':'people',true);return}if(b.id)wzAct(b.id)};
+$('v-wiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.wzj){wzJump(+b.dataset.wzj);return}if(b.dataset.wzgo){WZ=+b.dataset.wzgo;show(WZ===1?'course':'people',true);return}if(b.id)wzAct(b.id)};
 for(const id of ['v-set','v-course','v-people']){const el=$(id);el.oninput=H_oninput;el.onkeydown=H_onkeydown;el.onchange=H_onchange;el.onclick=H_onclick}
 $('cnb').onclick=()=>{if(!RO)show('course')};
 function openHelp(){const f=$('hlpf');if(!f.src)f.src='manual.html?emb=1';else try{f.contentWindow.location.hash=''}catch(e){f.src='manual.html?emb=1'}$('help').hidden=false}
