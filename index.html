@@ -305,6 +305,7 @@ const COURSES=[
  {id:"pattaya-cc",n:"Pattaya Country Club",th:"พัทยาคันทรีคลับ ชลบุรี",a:"pattaya country club พัทยาคันทรีคลับ ชลบุรี บ่อวิน",par:[4, 4, 5, 4, 3, 4, 3, 5, 4, 4, 5, 3, 4, 4, 4, 3, 4, 5],si:[10, 4, 9, 8, 5, 15, 3, 7, 1, 14, 16, 18, 12, 6, 13, 11, 2, 17],src:"GolfPass"},
  {id:"silky-oak",n:"Silky Oak Country Club",th:"ซิลกี้โอ๊ค ชลบุรี",a:"silky oak ซิลกี้โอ๊ค ชลบุรี pattaya",par:[5, 4, 4, 4, 5, 4, 3, 5, 3, 4, 5, 3, 4, 3, 4, 4, 3, 5],si:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],src:"GolfPass"},
  {id:"singha-park-kk",n:"Singha Park Khon Kaen Golf Club",th:"สิงห์ปาร์ค ขอนแก่น",a:"singha park สิงห์ปาร์ค สิงห์ ขอนแก่น khon kaen อีสาน",par:[4, 4, 5, 4, 3, 4, 5, 3, 4, 4, 5, 4, 3, 4, 4, 4, 3, 5],si:[3, 13, 7, 17, 9, 5, 15, 11, 1, 4, 14, 8, 18, 10, 6, 16, 12, 2],src:"18Birdies"},
+ {id:"northern-rangsit",n:"Northern Rangsit Golf Club",th:"นอร์ธเทิร์น รังสิต วังน้อย อยุธยา",a:"northern rangsit นอร์ทเทิร์น นอร์เทิร์น รังสิต วังน้อย wang noi",par:[4, 5, 4, 3, 4, 5, 3, 4, 4, 5, 3, 4, 4, 4, 3, 5, 4, 4],si:[12, 4, 10, 16, 14, 2, 18, 6, 8, 3, 17, 11, 5, 9, 15, 1, 7, 13],src:"GolfAdvisor"},
  Object.assign({id:'uniland-ab',n:'Uniland Golf (A+B)',th:'ยูนิแลนด์ นครปฐม A+B',a:'uniland',src:'GolfPass / AllSquare'},nine(UA[0],UA[1],UB[0],UB[1])),
  Object.assign({id:'uniland-bc',n:'Uniland Golf (B+C)',th:'ยูนิแลนด์ นครปฐม B+C',a:'uniland',src:'GolfPass / AllSquare'},nine(UB[0],UB[1],UC[0],UC[1])),
  Object.assign({id:'uniland-ca',n:'Uniland Golf (C+A)',th:'ยูนิแลนด์ นครปฐม C+A',a:'uniland',src:'GolfPass / AllSquare'},nine(UC[0],UC[1],UA[0],UA[1]))];
@@ -386,7 +387,7 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPV='20261212140812';let updShown=false;
+const APPV='20261212141632';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
   d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>{save(K,S);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}}).catch(()=>{})}
