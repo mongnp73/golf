@@ -66,7 +66,7 @@ header small{display:block;font-weight:400;font-size:13px;opacity:.9;white-space
 <button data-v="hist" aria-label="ประวัติ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
 </div>
 </div>
-<h1 id="ttl"><span id="cn">ก๊วนเพื่อน</span><small><i id="dot" hidden></i><span id="sub"></span></small></h1>
+<h1 id="ttl"><span id="cn">ก๊วนเพื่อน</span><small><i id="dot" hidden></i><span id="mb" hidden></span><span id="sub"></span></small></h1>
 </header>
 
 <style>
@@ -162,6 +162,15 @@ body.fit.many .pls{flex:5 1 0}body.fit.many .mini{flex:2.4 1 0}
 body.fit .pls{flex:1 1 0}body.fit .pls .ctl button,body.fit .pls .sc{height:clamp(48px,8dvh,84px)}body.fit .pls .ctl button{width:clamp(48px,14vw,72px);font-size:clamp(24px,3.6dvh,36px)}body.fit .pls .sc{width:clamp(54px,15vw,80px);font-size:clamp(26px,4.2dvh,42px)}
 body.fit .pls .nm{font-size:clamp(16px,2.6dvh,24px)}
 .pls .nm small.tl{font-size:clamp(16px,2.5dvh,22px);color:var(--ink);opacity:.85}.pls .nm small.tl b{font-size:1.15em}.tp-u{color:var(--red);font-weight:700}.tp-o{color:var(--blue);font-weight:700}
+.lb-box{border-radius:14px;padding:10px 10px 2px;margin-bottom:10px;border:2px solid}
+.lb-e{background:light-dark(#fff7d6,#3a3214);border-color:#e9b500}.lb-v{background:light-dark(#e6f1ff,#13263d);border-color:#3b8be0}
+.lb-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}.lb-h>svg{width:34px;height:34px;flex:none;padding:6px;border-radius:50%;color:#fff}
+.lb-e .lb-h>svg{background:#d9a400}.lb-v .lb-h>svg{background:#2f7fd6}.lb-h b{display:block;font-size:17px}.lb-h small{display:block;font-size:13px;color:var(--mute)}
+.ib{display:flex;align-items:center;justify-content:center;gap:8px}.ib svg{width:20px;height:20px;flex:none}
+.mg-h{font-size:13px;color:var(--mute);border-top:1px solid var(--g2);padding-top:10px;margin:6px 0 6px}
+.dlg .card>button.ib{width:100%;min-height:46px;margin-bottom:8px}
+.mb{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 8px 1px 6px;margin-right:6px;font-size:12px;font-weight:700;vertical-align:middle}.mb svg{width:13px;height:13px}
+.mb-e{background:#ffd23f;color:#222}.mb-v{background:#bfe0ff;color:#0b3a6b}.mb-l{background:#d9d9d9;color:#333}
 #rot{display:none}
 @media (orientation:landscape) and (max-height:520px){#rot{display:grid;position:fixed;inset:0;z-index:20;place-items:center;background:var(--g);color:#fff;font-size:20px;text-align:center;padding:20px}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90vw}
@@ -251,6 +260,10 @@ const allC=()=>{const m={};COURSES.forEach(c=>m[c.id]=Object.assign({},c));for(c
   const out=Object.values(m);C.forEach(c=>{if(!out.some(x=>x.n===c.n))out.push({id:'local-'+c.n,n:c.n,par:c.par,si:c.si,src:'บันทึกในเครื่องนี้'})});return out};
 const norm=t=>String(t||'').toLowerCase().replace(/\s+/g,'');
 let S=load(K,null)||fresh(),H=load(KH,[]),C=load(KC,[]);
+const IC={pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg>'};
 // ---------- online (Firebase) ----------
 let MODE='local',RID=null,RO=false,OWNER=false,LOCKED=false,JOINED=false,db=null,GOT=false;
 const KR='golfScore.rounds.v1';let RR=load(KR,[]);
@@ -306,19 +319,21 @@ function shareDlg(){
   if(MODE==='local'){$('dlg').innerHTML=`<div class="dlg"><div class="card"><h3>ส่งสกอร์ให้เพื่อนดูสด</h3><p class="mute">สร้างรอบออนไลน์จากผู้เล่น สนาม และเดิมพันที่ตั้งไว้ตอนนี้ แล้วได้ 2 ลิงก์: ลิงก์กรอก (ช่วยกันกรอกสกอร์) และลิงก์ดูอย่างเดียว</p><div class="btns"><button class="sec" id="no">ยกเลิก</button><button class="pri" id="mk">สร้างรอบออนไลน์</button></div></div></div>`;
     $('no').onclick=()=>busy('');$('mk').onclick=createRound;return}
   const t=(S.course||'กอล์ฟ')+' '+S.date,E=editLink(),W=viewLink();
-  const line=(txt,u)=>`<a class="line" target="_blank" rel="noopener" href="https://line.me/R/msg/text/?${encodeURIComponent(txt+'\n'+u)}">${txt.startsWith('ลิงก์กรอก')?'ส่งลิงก์กรอกเข้า LINE':'ส่งลิงก์ดูเข้า LINE'}</a>`;
-  $('dlg').innerHTML=`<div class="dlg"><div class="card"><h3>ลิงก์กรอกสกอร์</h3><p class="mute" style="margin:0">ส่งให้คนในก๊วนที่ช่วยกันกรอก</p>
-  <div class="lnk"><input readonly value="${esc(E)}"><button class="sec" data-cp="${esc(E)}">คัดลอก</button></div>${line('ลิงก์กรอกสกอร์ '+t,E)}
-  <h3>ลิงก์ดูอย่างเดียว</h3><p class="mute" style="margin:0">ส่งให้คนที่ดูได้แต่แก้ไม่ได้</p>
-  <div class="lnk"><input readonly value="${esc(W)}"><button class="sec" data-cp="${esc(W)}">คัดลอก</button></div>${line('ดูสกอร์สด '+t,W)}
-  ${OWNER?`<div class="btns"><button class="sec" id="lk">${LOCKED?'ปลดล็อกรอบ':'ล็อกรอบ (ห้ามแก้สกอร์)'}</button></div>`:''}
-  <div class="btns"><button class="sec" id="ex">ออกจากรอบนี้</button><button class="pri" id="no">ปิด</button></div></div></div>`;
+  const line=(txt,u,ic,lab)=>`<a class="line ib" target="_blank" rel="noopener" href="https://line.me/R/msg/text/?${encodeURIComponent(txt+'\n'+u)}">${ic}${lab}</a>`;
+  $('dlg').innerHTML=`<div class="dlg"><div class="card">
+  <div class="lb-box lb-e"><div class="lb-h">${IC.pen}<div><b>ลิงก์กรอกสกอร์</b><small>กรอก/แก้สกอร์ได้ · ส่งเฉพาะคนในก๊วน</small></div></div>
+  <div class="lnk"><input readonly value="${esc(E)}"><button class="sec" data-cp="${esc(E)}">คัดลอก</button></div>${line('ลิงก์กรอกสกอร์ '+t,E,IC.pen,'ส่งลิงก์กรอกเข้า LINE')}</div>
+  <div class="lb-box lb-v"><div class="lb-h">${IC.eye}<div><b>ลิงก์ดูอย่างเดียว</b><small>ดูได้ แก้ไม่ได้ · ส่งใครก็ได้</small></div></div>
+  <div class="lnk"><input readonly value="${esc(W)}"><button class="sec" data-cp="${esc(W)}">คัดลอก</button></div>${line('ดูสกอร์สด '+t,W,IC.eye,'ส่งลิงก์ดูเข้า LINE')}</div>
+  <div class="mg-h">จัดการรอบ</div>
+  ${OWNER?`<button class="sec ib" id="lk">${IC.lock}${LOCKED?'ปลดล็อกรอบ':'ล็อกรอบ (ห้ามแก้สกอร์)'}</button>`:''}
+  <div class="btns"><button class="sec ib" id="ex">${IC.out}ออกจากรอบนี้</button><button class="pri" id="no">ปิด</button></div></div></div>`;
   $('dlg').querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copyTxt(b.dataset.cp));
   $('no').onclick=()=>busy('');
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPV='20261212110225';let updShown=false;
+const APPV='20261212110754';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
   d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>{save(K,S);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}}).catch(()=>{})}
@@ -463,7 +478,7 @@ function rHist(){
   $('v-hist').innerHTML=(RR.length?`<div class="card"><h2>รอบออนไลน์</h2>${RR.slice(0,20).map(r=>`<div class="pl"><div class="nm">${esc(r.c||'ไม่ระบุสนาม')}<small>${esc(r.d||'')}${r.o?' · ผมสร้าง':''}</small></div><a class="sec" style="display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:inherit;text-decoration:none" href="#e/${esc(r.v)}/${esc(r.e)}" onclick="setTimeout(()=>location.reload(),50)">เปิด</a><button class="sec" data-rd="${esc(r.v)}" style="margin-left:6px;padding:0 12px">ลบ</button></div>`).join('')}</div>`:'')+`<div class="card"><h2>รอบที่บันทึกไว้</h2>${H.length?H.map((h,k)=>{const r=stats(h).sort((a,b)=>a.g-b.g);return `<div class="pl"><div class="nm">${esc(h.course||'ไม่ระบุสนาม')}<small>${esc(h.date)} · ${r.map(x=>esc(x.n)+' '+x.g).join(', ')}${h.bet&&h.bet.on?'<br>'+money(h).net.map((v,i)=>esc(h.players[i].n)+' '+baht(v)).join(', '):''}</small></div><button class="sec" data-hd="${k}" aria-label="ลบ">ลบ</button></div>`}).join(''):'<p class="mute">ยังไม่มีรอบที่บันทึก กด "จบรอบ" ในหน้าอันดับเพื่อเก็บสกอร์ไว้ที่นี่</p>'}</div>`+'<a href="manual.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--acc);color:#222;font-weight:700;text-decoration:none;margin:12px 0">เปิดคู่มือการใช้งาน</a>';
 }
 let V='play',HALF=null;
-function subT(){let d=S.date;try{d=new Date(S.date+'T00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'2-digit'})}catch(e){}$('cn').textContent=S.course||'ก๊วนเพื่อน';$('sub').textContent=(MODE==='view'?'ดูอย่างเดียว · ':MODE==='edit'?'ออนไลน์ · ':'')+d}
+function subT(){let d=S.date;try{d=new Date(S.date+'T00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'2-digit'})}catch(e){}$('cn').textContent=S.course||'ก๊วนเพื่อน';$('sub').textContent=d;const mb=$('mb');if(MODE==='local'){mb.hidden=true}else{mb.hidden=false;const k=MODE==='view'?'v':LOCKED?'l':'e';mb.className='mb mb-'+k;mb.innerHTML=(k==='v'?IC.eye+'ดูอย่างเดียว':k==='l'?IC.lock+'ล็อกแล้ว':IC.pen+'กรอกสกอร์')}}
 function render(){S.cur=Math.min(S.cur,NH()-1);subT();
   ({play:rPlay,board:rBoard,money:rMoney,set:rSet,hist:rHist})[V]();if(V==='set'){ckR();watchCourses()}save(K,S)}
 function show(v){if(RO&&v==='set')return;V=v;document.body.classList.toggle('fit',v==='play');for(const x of ['play','board','money','set','hist'])$('v-'+x).hidden=x!==v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render();scrollTo(0,0)}
