@@ -64,7 +64,8 @@ header .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px
 [hidden]{display:none!important}
 header h1{max-width:640px;margin:2px auto 0;text-align:center;line-height:1.2}header h1 #cn{display:block;font-size:clamp(14px,1.9dvh,17px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header .hb{display:flex;gap:2px;flex:1;justify-content:space-between}header .hb button{background:none;color:#fff;width:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:10px}header .hb button.on{background:#ffffff2e}
-header .hb button[data-v=play]{flex:0 0 38px;max-width:38px;height:38px;min-height:38px;border-radius:50%;background:#fff;color:var(--g);margin:0 10px;box-shadow:0 3px 10px #0004}header .hb button[data-v=play] svg{width:22px;height:22px}header .hb button[data-v=play].on{background:#fff;outline:2px solid var(--acc);outline-offset:2px}header .hb svg{width:24px;height:24px}
+header .hb button[data-v=play]{flex:0 0 42px;max-width:42px;height:42px;min-height:42px;border-radius:50%;background:none;color:#fff;border:2px solid #ffffffb3;margin:0 10px}header .hb button[data-v=play] svg{width:22px;height:22px}header .hb button[data-v=play].on{background:none;border-color:var(--acc);color:var(--acc)}
+body.sa header,body.fsx header{padding-top:max(28px,env(safe-area-inset-top))!important}header .hb svg{width:24px;height:24px}
 header small{display:block;font-weight:400;font-size:13px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header #dot{margin-right:6px}
 .flag{width:20px;height:26px;flex:none}
 header .hb button{flex:1 1 0;max-width:64px;min-width:0;width:auto;min-height:44px;position:relative}
@@ -440,7 +441,7 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPV='20261213143018';let updShown=false;
+const APPV='20261213143403';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
   d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>goUpd(j.v)}).catch(()=>{})}
@@ -471,6 +472,7 @@ function fsHints(){
   if(IN_LINE){const u=location.origin+location.pathname+'?openExternalBrowser=1'+location.hash;bar('line',`<span>เปิดใน Chrome เพื่อใช้เต็มจอ</span><a class="go" href="${esc(u)}">เปิด</a>`);return}
   if(IOS&&!STANDALONE())bar('ios','<span>บน iPhone: ใช้ Safari กดแชร์ ⬆ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" · แล้วเปิดจากไอคอน จะเต็มจอ</span>')}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('fsx',!!document.fullscreenElement));
 function boot(){setTimeout(checkUpd,2500);if(STANDALONE())document.body.classList.add('sa');if(IOS&&!STANDALONE())document.body.classList.add('ios');$('sh').onclick=shareDlg;setTimeout(fsHints,1500);const r=parseHash();if(r.m==='local'){if(load('golfScore.wzStep3',false)){localStorage.removeItem('golfScore.wzStep3');WZV=new Set([1,2]);WZC=false;WZ=3;show('wiz',true);return}if(!S.course&&!S.sc.some(x=>x&&x.some(v=>v!=null))&&!load('golfScore.wzDone',false)){WZ=1;show('course',true);return}render();return}joinRound(r);render();if(load('golfScore.wzReady',false)){localStorage.removeItem('golfScore.wzReady');WZV=new Set([1,2,3]);WZC=true;WZ=4;show('wiz',true)}}
 
 const uid=()=>Math.random().toString(36).slice(2,8);
