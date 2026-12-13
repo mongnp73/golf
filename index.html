@@ -31,6 +31,7 @@ h2{font-size:20px;margin:0 0 8px}
 .pri{background:var(--g);color:#fff;font-weight:600;padding:0 18px}
 .sec{background:var(--g2);padding:0 14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.vrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.vrow .sec{width:auto;flex:0 0 auto;min-height:44px;padding:0 14px}.vres{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--g2);font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.vres[hidden]{display:none}.vres.ok{background:#e3f4e8;color:#1b5e33}.vres.nw{background:#fff3c4;color:#3a2e00}.vres.er{background:#fde8e6;color:#8a2a1f}.vres .pri{width:auto;min-height:40px;padding:0 14px}
 </style>
 </head>
 <body>
@@ -420,11 +421,20 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPV='20261212232723';let updShown=false;
+const APPV='20261213010015';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
-  d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>{save(K,S);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}}).catch(()=>{})}
+  d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>goUpd(j.v)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpd()});
+const TH_M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function vFmt(v){v=String(v||'');if(!/^\d{12,14}$/.test(v))return v;return (+v.slice(6,8))+' '+TH_M[+v.slice(4,6)-1]+' '+v.slice(0,4)+' · '+v.slice(8,10)+':'+v.slice(10,12)}
+function goUpd(v){save(K,S);location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}
+function manUpd(){const o=$('vres'),b=$('vchk');if(!o)return;b.disabled=true;o.hidden=false;o.className='vres';o.innerHTML='กำลังตรวจ…';
+  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{b.disabled=false;if(!$('vres'))return;
+    if(!j||!j.v)throw 0;
+    if(j.v===APPV||j.v<APPV){o.className='vres ok';o.innerHTML='✓ เป็นเวอร์ชันล่าสุดแล้ว'}
+    else{o.className='vres nw';o.innerHTML='🆕 มีเวอร์ชันใหม่ · '+vFmt(j.v)+'<button class="pri" id="vgo">อัปเดตเลย</button>';$('vgo').onclick=()=>goUpd(j.v)}
+  }).catch(()=>{b.disabled=false;const o2=$('vres');if(o2){o2.className='vres er';o2.innerHTML='⚠️ ตรวจไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วกดใหม่'}})}
 // ---------- full screen & install ----------
 const NUA=navigator.userAgent,IN_LINE=/\bLine\//i.test(NUA),IOS=/iPhone|iPad|iPod/.test(NUA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const STANDALONE=()=>matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -537,10 +547,10 @@ function rPeople(){
   if(RO)document.querySelectorAll('#v-people input,#v-people select,#v-people button').forEach(x=>x.disabled=true);
 }
 function rSet(){
-  $('v-set').innerHTML=`${STANDALONE()?'':'<button class="pri" id="inst" style="width:100%;min-height:52px;margin:12px 0">ติดตั้งเป็นแอป (เปิดแล้วเต็มจอ)</button>'}
+  $('v-set').innerHTML=`<div class="card vcard"><div class="vrow"><div><div class="mute" style="font-size:13px">เวอร์ชันแอป</div><b style="white-space:nowrap">${vFmt(APPV)}</b><div class="mute" style="font-size:11px">${APPV}</div></div><button class="sec" id="vchk">ตรวจสอบอัปเดต</button></div><div id="vres" class="vres" hidden></div></div>${STANDALONE()?'':'<button class="pri" id="inst" style="width:100%;min-height:52px;margin:12px 0">ติดตั้งเป็นแอป (เปิดแล้วเต็มจอ)</button>'}
   ${RO?'':`<div class="card"><h2>รอบนี้</h2><label class="mute">จำนวนหลุม</label><select id="holes"><option value="18"${S.holes==18?' selected':''}>18 หลุม</option><option value="9"${S.holes==9?' selected':''}>9 หลุม</option></select></div>`+(MODE==='edit'?'<div class="card"><p class="mute" style="margin:0">ตอนนี้อยู่ในรอบออนไลน์ การแก้สนาม ผู้เล่น และเงิน ทุกเครื่องจะเห็นด้วย ถ้าจะเริ่มรอบใหม่ ให้กดปุ่มแชร์ด้านบน แล้วเลือก "ออกจากรอบนี้"</p></div>':'<div class="card btns"><button class="sec" id="newr">เริ่มรอบใหม่ (ล้างสกอร์)</button></div>')}
   ${RO?'':'<div class="card btns"><button class="pri" id="wzgo">ตั้งค่ารอบใหม่ทีละขั้น</button></div>'}<div class="card btns" style="flex-direction:column"><button class="sec" id="goh">ประวัติรอบที่ผ่านมา</button>${STANDALONE()?'':'<button class="sec" id="fs">เต็มจอ / ออกจากเต็มจอ</button>'}</div>
-  <div class="card" style="text-align:center"><h2 style="font-size:16px;margin-bottom:4px">เกี่ยวกับแอป</h2><p style="margin:0">สกอร์กอล์ฟกับเพื่อน</p><p style="margin:0">พัฒนาโดย <b>Rerk Yanil</b></p><p style="margin:0"><a href="#" id="mail" style="color:inherit">rerk.th<span>@</span>gmail.com</a></p><p class="mute" style="margin:4px 0 0">© 2026 · เวอร์ชัน ${APPV}</p></div>`;
+  <div class="card" style="text-align:center"><h2 style="font-size:16px;margin-bottom:4px">เกี่ยวกับแอป</h2><p style="margin:0">สกอร์กอล์ฟกับเพื่อน</p><p style="margin:0">พัฒนาโดย <b>Rerk Yanil</b></p><p style="margin:0"><a href="#" id="mail" style="color:inherit">rerk.th<span>@</span>gmail.com</a></p><p class="mute" style="margin:4px 0 0">© 2026</p></div>`;
 }
 const isSet=j=>!S.ps||S.ps[j]!==false;
 function chk(){const n=S.holes,ix=[...Array(n).keys()].filter(isSet),P=ix.map(j=>S.par[j]),sum=a=>a.reduce((x,y)=>x+y,0),cnt=v=>P.filter(x=>x===v).length,w=[];
@@ -658,6 +668,7 @@ var H_onclick=e=>{const ml=e.target.closest('#mail');if(ml){e.preventDefault();l
   if(b.id==='updn'){commitNames();render();toast('อัปเดตชื่อแล้ว')}
   else if(b.id==='addp'&&S.players.length<6){commitNames();S.players.push({n:'เพื่อน '+S.players.length,h:0});fix();saveS();render()}
   else if(b.id==='savec')saveCourse();
+  else if(b.id==='vchk')manUpd();
   else if(b.id==='goh')show('hist');
   else if(b.id==='fs')goFull();
   else if(b.id==='wzgo')startWiz();
