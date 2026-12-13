@@ -33,6 +33,10 @@ h2{font-size:20px;margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .vrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.vrow .sec{width:auto;flex:0 0 auto;min-height:44px;padding:0 14px}.vres{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--g2);font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.vres[hidden]{display:none}.vres.ok{background:#e3f4e8;color:#1b5e33}.vres.nw{background:#fff3c4;color:#3a2e00}.vres.er{background:#fde8e6;color:#8a2a1f}.vres .pri{width:auto;min-height:40px;padding:0 14px}
 .hb2 .t{line-height:1.25;padding:2px 0;display:flex;flex-direction:column;align-items:center}.hb2 .t small{display:block;width:auto;margin:6px 0 0;padding:1px 10px;border-radius:999px;background:#ffffff26;opacity:1;line-height:1.35;font-weight:600}
+body.fit.many .pls .pl{align-items:center;padding-top:4px;padding-bottom:4px}
+body.fit.many .pls .ctl{gap:6px}
+body.fit.many .pls .ctl button,body.fit.many .pls .ctl .sc{height:clamp(30px,4.2dvh,50px)!important;min-height:0!important;line-height:1!important;padding:0!important;font-size:clamp(18px,2.6dvh,24px)!important;display:grid!important;place-items:center!important}
+body.fit.many .pls .ctl .sc{font-size:clamp(22px,3.4dvh,32px)!important;font-weight:700!important}
 </style>
 </head>
 <body>
@@ -422,7 +426,7 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPV='20261213033306';let updShown=false;
+const APPV='20261213034643';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
   d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>goUpd(j.v)}).catch(()=>{})}
@@ -487,7 +491,7 @@ function badge(s,par){if(s==null)return 'e';const d=s-par;return d<=-2?'b-eagle'
 
 let PV='in';
 function rPlay(){
-  const j=S.cur,res=stats(),M=money(),P=S.players,n=NH();document.body.classList.remove('many');
+  const j=S.cur,res=stats(),M=money(),P=S.players,n=NH();document.body.classList.toggle('many',P.length>=5);
   const short=t=>{let g;try{g=[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(t)].map(x=>x.segment)}catch(e){g=[...t]}return esc(g.length>5?g.slice(0,3).join('')+'…'+g[g.length-1]:t)};
   const sum=a=>a.reduce((x,y)=>x+(y||0),0),filled=k=>P.every((p,i)=>S.sc[i][k]!=null),some=k=>P.some((p,i)=>S.sc[i][k]!=null);
   const tabs=`<div class="tabs"><button data-pv="in" class="${PV==='in'?'on':''}">กรอกสกอร์</button><button data-pv="card" class="${PV==='card'?'on':''}">สกอร์การ์ด</button></div>`;
