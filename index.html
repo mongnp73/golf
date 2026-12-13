@@ -52,7 +52,7 @@ body.fit.many .pls .ctl .sc{font-size:clamp(22px,3.4dvh,32px)!important;font-wei
 <div id="splash" style="position:fixed;inset:0;z-index:50;background:#0f5132;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;font-family:Prompt,system-ui,sans-serif;text-align:center;padding:24px">
 <svg viewBox="0 0 34 40" style="width:96px;height:112px"><rect x="6" y="2" width="2.5" height="36" fill="#fff"/><path d="M8.5 3 L30 9 L8.5 15Z" fill="#ffd23f"/><ellipse cx="7" cy="38" rx="7" ry="2" fill="#0007"/></svg>
 <div style="font-size:30px;font-weight:700;line-height:1.25">สกอร์กอล์ฟ<br>กับเพื่อน</div>
-<div style="font-size:18px;font-weight:600;background:#ffffff26;border-radius:999px;padding:4px 16px">เวอร์ชัน <b id="spvn">2.2</b></div>
+<div style="font-size:18px;font-weight:600;background:#ffffff26;border-radius:999px;padding:4px 16px">เวอร์ชัน <b id="spvn">2.3</b></div>
 <div style="position:absolute;bottom:calc(36px + env(safe-area-inset-bottom));font-size:16px;opacity:.9;line-height:1.5">พัฒนาโดย <b>Rerk Yanil</b><br>© 2026</div>
 </div>
 <script>
@@ -445,7 +445,7 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPN='2.2';const APPV='20261213224414';let updShown=false;
+const APPN='2.3';const APPV='20261213224534';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป'+(j.n?' '+j.n:'')+'</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
   d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>goUpd(j.v)}).catch(()=>{})}
@@ -514,7 +514,7 @@ function money(st){st=st||S;const n=st.players.length,net=Array(n).fill(0),pr=[]
 const baht=v=>(v>0?'+':'')+v.toLocaleString('th-TH')+' ฿';
 function sym(v,par){const d=v-par,T=(c)=>`<span class="sy sy-t"><svg viewBox="0 0 28 26"><path d="M14 1.2 26.8 24.8H1.2Z" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/></svg><b>${v}</b></span>`;
   if(v===1)return `<span class="sy sy-s"><svg viewBox="0 0 26 26"><path d="M13 1.5l3.4 7.4 8.1.9-6 5.5 1.7 8-7.2-4.1-7.2 4.1 1.7-8-6-5.5 8.1-.9z" fill="#ffd23f" stroke="#c99a00" stroke-width="1" stroke-linejoin="round"/></svg><b>1</b></span>`;
-  if(d<=-2)return T('#c2187a');if(d===-1)return T('#d62828');if(d===0)return `<span class="sy sy-c"><b>${v}</b></span>`;if(d===1)return `<span class="sy sy-q"><b>${v}</b></span>`;return `<span class="sy"><b>${v}</b></span>`}
+  if(d<=-2)return T('#1a8f4e');if(d===-1)return T('#d62828');if(d===0)return `<span class="sy sy-c"><b>${v}</b></span>`;if(d===1)return `<span class="sy sy-q"><b>${v}</b></span>`;return `<span class="sy"><b>${v}</b></span>`}
 function badge(s,par){if(s==null)return 'e';const d=s-par;return d<=-2?'b-eagle':d===-1?'b-birdie':d===0?'b-par':d===1?'b-bogey':'b-dbl'}
 
 let PV='in';
