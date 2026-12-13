@@ -53,7 +53,7 @@ body.fit.many .pls .ctl .sc{font-size:clamp(22px,3.4dvh,32px)!important;font-wei
 <div id="splash" style="position:fixed;inset:0;z-index:50;background:#0f5132;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;font-family:Prompt,system-ui,sans-serif;text-align:center;padding:24px">
 <svg viewBox="0 0 34 40" style="width:96px;height:112px"><rect x="6" y="2" width="2.5" height="36" fill="#fff"/><path d="M8.5 3 L30 9 L8.5 15Z" fill="#ffd23f"/><ellipse cx="7" cy="38" rx="7" ry="2" fill="#0007"/></svg>
 <div style="font-size:30px;font-weight:700;line-height:1.25">สกอร์กอล์ฟ<br>กับเพื่อน</div>
-<div style="font-size:18px;font-weight:600;background:#ffffff26;border-radius:999px;padding:4px 16px">เวอร์ชัน <b id="spvn">3.1</b></div>
+<div style="font-size:18px;font-weight:600;background:#ffffff26;border-radius:999px;padding:4px 16px">เวอร์ชัน <b id="spvn">3.2</b></div>
 <div style="position:absolute;bottom:calc(36px + env(safe-area-inset-bottom));font-size:16px;opacity:.9;line-height:1.5">พัฒนาโดย <b>Rerk Yanil</b><br>© 2026</div>
 </div>
 <script>
@@ -446,7 +446,7 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPN='3.1';const APPV='20261213233726';let updShown=false;
+const APPN='3.2';const APPV='20261213234002';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป'+(j.n?' '+j.n:'')+'</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
   d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>goUpd(j.v)}).catch(()=>{})}
@@ -708,10 +708,10 @@ function hKey(h){return [h.date,h.course,JSON.stringify(h.sc),JSON.stringify(h.p
 function bkOut(withH){const d=new Date(),f='golf-'+(withH?'backup':'groups')+'-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.json';
   const data=JSON.stringify({app:'golfscore',ver:1,t:Date.now(),hist:withH?H:[],groups:G},null,1),file=new File([data],f,{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=f;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
-  const cs=navigator.canShare&&navigator.canShare({files:[file]});
+  const sf=new File([data],f.replace(/\.json$/,'.txt'),{type:'text/plain'}),cs=navigator.canShare&&navigator.canShare({files:[sf]});
   $('dlg').innerHTML=`<div class="dlg"><div class="card"><h3>✅ บันทึกไฟล์แล้ว</h3><p style="margin:0 0 6px">ชื่อไฟล์<br><b style="word-break:break-all">${f}</b></p><p class="mute" style="margin:0 0 12px;font-size:14px">${IOS?'อยู่ในแอป <b>ไฟล์ (Files)</b> → <b>ดาวน์โหลด</b> (ถ้า Safari ถาม ให้แตะ ดาวน์โหลด)':'อยู่ในโฟลเดอร์ <b>Download (ดาวน์โหลด)</b> ของมือถือ · ดูได้จากแอป ไฟล์ / Files'}<br>มี ${withH?'ประวัติ '+H.length+' รอบ · ':''}ก๊วน ${G.length} ก๊วน</p>
   ${cs?'<button class="sec" id="bks" style="width:100%;margin-bottom:8px">ส่งไฟล์ทาง LINE / แชร์</button>':''}<button class="pri" id="no" style="width:100%">ตกลง</button></div></div>`;
-  $('no').onclick=()=>$('dlg').innerHTML='';if(cs)$('bks').onclick=()=>navigator.share({files:[file],title:f}).catch(()=>{})}
+  $('no').onclick=()=>$('dlg').innerHTML='';if(cs)$('bks').onclick=()=>navigator.share({files:[sf]}).catch(e=>{if(e&&e.name==='AbortError')return;toast('แชร์ไม่ได้ ('+(e&&e.name||'')+') · เปิด LINE → แนบไฟล์ → เลือกจาก Download แทน')})}
 function bkIn(){$('dlg').innerHTML=`<div class="dlg"><div class="card"><h3>นำเข้าจากไฟล์</h3><p style="margin:0 0 12px;font-size:15px">หน้าถัดไปให้หาไฟล์ชื่อ <b>golf-…json</b><br>${IOS?'แตะ <b>เลือกหา (Browse)</b> → <b>ดาวน์โหลด</b> → แตะไฟล์':'ถ้าไม่เห็นไฟล์: แตะ <b>☰</b> มุมซ้ายบน → <b>Downloads / ดาวน์โหลด</b> → แตะไฟล์'}<br><span class="mute" style="font-size:13px">ไฟล์ที่ได้จาก LINE ต้องกดบันทึกลงเครื่องก่อน</span></p><div class="btns"><button class="sec" id="no">ยกเลิก</button><button class="pri" id="yes">เลือกไฟล์</button></div></div></div>`;
   $('no').onclick=()=>$('dlg').innerHTML='';$('yes').onclick=()=>{$('dlg').innerHTML='';bkPick()}}
 function bkPick(){const inp=document.createElement('input');inp.type='file';inp.onchange=()=>{const f=inp.files[0];if(!f)return;f.text().then(t=>{let d;try{d=JSON.parse(t);if(d.app!=='golfscore')throw 0}catch(e){toast('ไฟล์นี้ไม่ใช่ไฟล์ของแอปสกอร์กอล์ฟ');return}
