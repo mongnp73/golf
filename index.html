@@ -53,7 +53,7 @@ body.fit.many .pls .ctl .sc{font-size:clamp(22px,3.4dvh,32px)!important;font-wei
 <div id="splash" style="position:fixed;inset:0;z-index:50;background:#0f5132;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;font-family:Prompt,system-ui,sans-serif;text-align:center;padding:24px">
 <svg viewBox="0 0 34 40" style="width:96px;height:112px"><rect x="6" y="2" width="2.5" height="36" fill="#fff"/><path d="M8.5 3 L30 9 L8.5 15Z" fill="#ffd23f"/><ellipse cx="7" cy="38" rx="7" ry="2" fill="#0007"/></svg>
 <div style="font-size:30px;font-weight:700;line-height:1.25">สกอร์กอล์ฟ<br>กับเพื่อน</div>
-<div style="font-size:18px;font-weight:600;background:#ffffff26;border-radius:999px;padding:4px 16px">เวอร์ชัน <b id="spvn">3.3</b></div>
+<div style="font-size:18px;font-weight:600;background:#ffffff26;border-radius:999px;padding:4px 16px">เวอร์ชัน <b id="spvn">3.4</b></div>
 <div style="position:absolute;bottom:calc(36px + env(safe-area-inset-bottom));font-size:16px;opacity:.9;line-height:1.5">พัฒนาโดย <b>Rerk Yanil</b><br>© 2026</div>
 </div>
 <script>
@@ -446,7 +446,7 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPN='3.3';const APPV='20261213234542';let updShown=false;
+const APPN='3.4';const APPV='20261214000559';let updShown=false;
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป'+(j.n?' '+j.n:'')+'</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
   d.querySelector('.x').onclick=()=>d.remove();d.querySelector('.go').onclick=()=>goUpd(j.v)}).catch(()=>{})}
@@ -716,7 +716,7 @@ function bkIn(){$('dlg').innerHTML=`<div class="dlg"><div class="card"><h3>น�
   $('no').onclick=()=>$('dlg').innerHTML='';$('yes').onclick=()=>{$('dlg').innerHTML='';bkPick()}}
 function bkPick(){const inp=document.createElement('input');inp.type='file';inp.onchange=()=>{const f=inp.files[0];if(!f)return;f.text().then(t=>{let d;try{d=JSON.parse(t)}catch(e){toast('ไฟล์นี้ไม่ใช่ไฟล์ของแอปสกอร์กอล์ฟ');return}bkMerge(d)})};inp.click()}
 async function xferOut(withH){const n={h:withH?H.length:0,g:G.length};if(!n.h&&!n.g){toast('ยังไม่มีข้อมูลให้ส่ง');return}busy('กำลังสร้างลิงก์…');
-  try{await loadFB();await signIn();const c=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
+  try{await loadFB();await signIn();const c=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('');
     await db.ref('xfer/'+c).set({d:JSON.stringify({app:'golfscore',ver:1,hist:withH?H:[],groups:G}),t:Date.now(),h:n.h,g:n.g});busy('');
     const u=location.origin+location.pathname+'?openExternalBrowser=1#x/'+c,txt='⛳ ข้อมูลสกอร์กอล์ฟ ('+(n.h?'ประวัติ '+n.h+' รอบ · ':'')+'ก๊วน '+n.g+' ก๊วน) แตะลิงก์เพื่อนำเข้าในแอป';
     $('dlg').innerHTML=`<div class="dlg"><div class="card"><h3>✅ ลิงก์พร้อมแล้ว</h3><p style="margin:0 0 12px;font-size:15px">${n.h?'ประวัติ '+n.h+' รอบ · ':''}ก๊วน ${n.g} ก๊วน<br><span class="mute" style="font-size:13px">ส่งเข้า LINE ให้เพื่อน หรือส่งให้ตัวเองเพื่อย้ายไปเครื่องใหม่ · คนที่ได้ลิงก์เปิดดูได้</span></p><button class="pri" id="xs" style="width:100%;margin-bottom:8px">ส่งลิงก์ทาง LINE / แชร์</button><button class="sec" id="xc" style="width:100%;margin-bottom:8px">คัดลอกลิงก์</button><button class="sec" id="no" style="width:100%">ปิด</button></div></div>`;
