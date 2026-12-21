@@ -77,7 +77,7 @@ html.fitr{overflow:hidden;height:100%;background:var(--g)}body.fit{height:var(--
 <div id="splash" style="position:fixed;inset:0;z-index:50;background:#0f5132;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;font-family:Prompt,system-ui,sans-serif;text-align:center;padding:24px">
 <svg viewBox="0 0 34 40" style="width:96px;height:112px"><rect x="6" y="2" width="2.5" height="36" fill="#fff"/><path d="M8.5 3 L30 9 L8.5 15Z" fill="#ffd23f"/><ellipse cx="7" cy="38" rx="7" ry="2" fill="#0007"/></svg>
 <div style="font-size:30px;font-weight:700;line-height:1.25">สกอร์กอล์ฟ<br>กับเพื่อน</div>
-<div style="font-size:18px;font-weight:600;background:#ffffff26;border-radius:999px;padding:4px 16px">เวอร์ชัน <b id="spvn">5.30</b></div>
+<div style="font-size:18px;font-weight:600;background:#ffffff26;border-radius:999px;padding:4px 16px">เวอร์ชัน <b id="spvn">5.31</b></div>
 <div style="position:absolute;bottom:calc(36px + env(safe-area-inset-bottom));font-size:16px;opacity:.9;line-height:1.5">พัฒนาโดย <b>Rerk Yanil</b><br>© 2026</div>
 </div>
 <script>window.addEventListener('error',function(e){try{var d=document.getElementById('errbox')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'errbox'}));d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:9999;background:#b3261e;color:#fff;padding:10px 12px;border-radius:10px;font:13px/1.4 sans-serif;white-space:pre-wrap';d.textContent='⚠️ แอปมีข้อผิดพลาด (แคปหน้าจอนี้ส่งให้ผู้พัฒนา)\n'+(e.message||'')+'\n'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')}catch(_){}});</script>
@@ -508,7 +508,7 @@ function shareDlg(){
   $('ex').onclick=()=>ask('ออกจากรอบนี้แล้วล้างสกอร์ในเครื่อง เพื่อเริ่มรอบใหม่? (ผู้เล่น สนาม เดิมพัน ยังอยู่ · รอบออนไลน์เดิมยังเปิดดูได้จากลิงก์เดิมหรือแท็บประวัติ)',()=>{S.sc=[];S.pt={};fix();S.cur=0;S.date=today();save(K,S);location.hash='';location.reload()});
   if(OWNER)$('lk').onclick=()=>db.ref('rounds/'+RID.v+'/locked').set(!LOCKED).then(()=>{busy('');toast(LOCKED?'ล็อกรอบแล้ว':'ปลดล็อกแล้ว')},werr)}
 // ---------- update check ----------
-const APPN='5.30';const APPV='20261220224409';let updShown=false;
+const APPN='5.31';const APPV='20261221015315';let updShown=false;
 try{document.getElementById('hlpv').textContent='v'+APPN.replace('-beta','β')}catch(e){}
 function checkUpd(){if(location.protocol!=='https:'||updShown)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===APPV||updShown)return;updShown=true;
   const d=document.createElement('div');d.className='ibar';d.id='ib-upd';d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป'+(j.n?' '+j.n:'')+'</span><button class="go">อัปเดต</button><button class="x" aria-label="ปิด">×</button>';document.body.appendChild(d);
@@ -603,7 +603,7 @@ function sym(v,par){const d=v-par,T=(c)=>`<span class="sy sy-t"><svg viewBox="0 
 function badge(s,par){if(s==null)return 'e';const d=s-par;return d<=-2?'b-eagle':d===-1?'b-birdie':d===0?'b-par':d===1?'b-bogey':'b-dbl'}
 
 let PV='in';
-function rPlay(){
+function rPlay(){if(rPlay.lc!==S.cur){if(rPlay.lc!==undefined)PM=0;rPlay.lc=S.cur}
   const j=S.cur,res=stats(),M=money(),P=S.players,n=NH();document.body.classList.toggle('many',P.length>=5);
   const short=t=>{let g;try{g=[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(t)].map(x=>x.segment)}catch(e){g=[...t]}return esc(g.length>5?g.slice(0,3).join('')+'…'+g[g.length-1]:t)};
   const sum=a=>a.reduce((x,y)=>x+(y||0),0),filled=k=>P.every((p,i)=>S.sc[i][k]!=null),some=k=>P.some((p,i)=>S.sc[i][k]!=null);
@@ -997,7 +997,7 @@ async function stShow(){busy('กำลังโหลดสถิติ…');tr
   $('dlg').innerHTML=`<div class="dlg"><div class="card" style="text-align:center"><h3>📊 สถิติการใช้งาน</h3><div class="stg"><div><b>${n(d).toLocaleString('th-TH')}</b><span>เครื่องที่ใช้แอป</span></div><div><b>${n(r).toLocaleString('th-TH')}</b><span>รอบที่ออกรอบสำเร็จ</span></div></div><p class="mute" style="font-size:13px;margin:10px 0 14px">นับเครื่องละครั้ง · รอบออนไลน์ที่ช่วยกันกรอกนับเป็น 1 รอบ · ไม่มีชื่อหรือสกอร์</p>${DEV()?'<p style="font-size:13px;margin:0 0 10px">🔧 เครื่องนี้อยู่ในโหมดผู้พัฒนา ไม่ถูกนับ</p>':''}<button class="pri" id="no" style="width:100%">ปิด</button></div></div>`;$('no').onclick=()=>$('dlg').innerHTML=''}
   catch(e){busy('');toast('โหลดสถิติไม่ได้ ('+(e&&e.code||e)+')')}}
 let devTap=0,devT=0;function devToggle(){const t=Date.now();if(t-devT>2500)devTap=0;devT=t;if(++devTap<7)return;devTap=0;const on=!DEV();localStorage.setItem('golfScore.dev',on?'1':'0');toast(on?'🔧 โหมดผู้พัฒนา: เครื่องนี้ไม่ถูกนับสถิติ':'ปิดโหมดผู้พัฒนาแล้ว เครื่องนี้ถูกนับตามปกติ');render()}
-function donePrompt(){try{if(RO||S.dp||V!=='play')return;const hx=HX();if(!hx.every(j=>S.players.every((p,i)=>S.sc[i]&&S.sc[i][j]!=null)))return;S.dp=1;save(K,S);
+function donePrompt(){try{if(RO||S.dp||V!=='play')return;const hx=HX();if(!hx.every(j=>S.players.every((p,i)=>S.sc[i]&&S.sc[i][j]!=null)))return;if(S.bet&&S.bet.ol&&!hx.every(ptOK))return;S.dp=1;save(K,S);
   const r=stats().filter(x=>x.pl).sort((a,b)=>a.g-b.g),own=MODE!=='edit'||OWNER;
   $('dlg').innerHTML=`<div class="dlg"><div class="card" style="text-align:center"><h3>🏁 ครบ ${hx.length} หลุมแล้ว</h3>${S.bet.ol&&hx.some(k=>!ptOK(k))?`<p class="ptw">⚠️ ยังไม่ได้กรอกพัต หลุม ${hx.filter(k=>!ptOK(k)).map(k=>k+1).join(', ')}</p>`:''}<p style="margin:0 0 12px">${r.map((x,k)=>(k?'':'🏆 ')+esc(x.n)+' <b>'+x.g+'</b>').join(' · ')}</p>
   ${own?`<button class="pri" id="dpS" style="width:100%;margin-bottom:8px">${MODE==='edit'?'จบรอบ (ล็อกสกอร์)':'บันทึกรอบ (จบรอบ)'}</button>`:''}<button class="sec" id="dpB" style="width:100%;margin-bottom:8px">ดูอันดับ / point ก่อน</button><button class="sec" id="no" style="width:100%">${own?'ยังไม่จบ แก้สกอร์ต่อ':'ปิด'}</button></div></div>`;
